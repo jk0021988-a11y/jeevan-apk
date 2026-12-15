@@ -75,8 +75,8 @@ var k=localStorage.getItem('gkey');if(!k){add('Settings mein API Key dalein','ai
 var pts=[{text:'Tum Jeevan ho (20-in-1 Pro Hindi Assistant). Agar app kholna ho to ACTION:OPEN:name likho, warna chhota Hindi jawab do. User: '+p}];
 if(img)pts.push({inline_data:{mime_type:'image/jpeg',data:img}});
 try{
-var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:pts}]})});
-var j=await r.json(),ans=j.candidates[0].content.parts[0].text;
+var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:pts}]})});
+var j=await r.json(),ans=(j.candidates&&j.candidates[0])?j.candidates[0].content.parts[0].text:(j.error?j.error.message:JSON.stringify(j));
 if(B&&ans.startsWith('ACTION:OPEN:'))ans=B.openApp(ans.split(':')[2]);
 add(ans,'ai');if(B)B.speak(ans);
 }catch(e){add('Error: '+e.message,'ai')}
