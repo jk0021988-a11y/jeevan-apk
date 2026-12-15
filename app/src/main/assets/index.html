@@ -3,119 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>JEEVAN AI</title>
 <style>
-  :root { --bg: #070712; --card: rgba(20, 22, 42, 0.78); --border: rgba(139, 92, 246, 0.4); --cyan: #06b6d4; --text: #f8fafc; --muted: #94a3b8; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: radial-gradient(circle at 50% 20%, #19133d 0%, var(--bg) 72%); color: var(--text); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(10, 10, 24, 0.7); border-bottom: 1px solid var(--border); }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+  body { background: radial-gradient(circle at 50% 20%, #19133d 0%, #070712 75%); color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid rgba(139,92,246,0.3); }
   .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 2px; color: #c084fc; }
-  .status-pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 99px; background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
-  .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 12px; font-size: 1.1rem; }
-  .orb-area { flex: 0 0 185px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .orb { width: 115px; height: 115px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #38bdf8, #8b5cf6 55%, #3b0764); box-shadow: 0 0 35px rgba(139, 92, 246, 0.65); display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 2px; }
-  .orb.listening { animation: pulse 1.3s infinite ease-in-out; box-shadow: 0 0 55px rgba(6, 182, 212, 0.95); }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
-  .state-label { margin-top: 10px; font-size: 0.85rem; color: var(--cyan); }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 6px 14px 10px; }
-  .chip { white-space: nowrap; font-size: 0.78rem; padding: 7px 13px; border-radius: 99px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
-  .chat-box { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 0.9rem; }
-  .msg.user { align-self: flex-end; background: #5b21b6; }
-  .msg.ai { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
-  .msg.tool { align-self: center; font-size: 0.76rem; color: #38bdf8; background: rgba(6, 182, 212, 0.12); padding: 5px 12px; border-radius: 99px; }
-  .input-bar { display: flex; gap: 8px; padding: 10px 14px; background: rgba(10, 10, 24, 0.88); border-top: 1px solid var(--border); }
-  input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 12px; outline: none; }
-  .send-btn { background: linear-gradient(135deg, #8b5cf6, #06b6d4); border: none; color: white; padding: 0 18px; border-radius: 12px; font-weight: 700; }
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
-  .modal.open { display: flex; }
-  .modal-card { width: 100%; max-width: 400px; background: #111326; border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 99px; background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.4); }
+  .btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(139,92,246,0.4); color: white; padding: 8px 12px; border-radius: 10px; }
+  .orb-area { flex: 0 0 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .orb { width: 115px; height: 115px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #38bdf8, #8b5cf6 55%, #3b0764); box-shadow: 0 0 35px rgba(139,92,246,0.7); display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 2px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px; }
+  .chip { white-space: nowrap; font-size: 0.8rem; padding: 8px 14px; border-radius: 99px; background: rgba(20,22,42,0.85); border: 1px solid rgba(139,92,246,0.4); color: white; }
+  .chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.92rem; }
+  .user { align-self: flex-end; background: #5b21b6; }
+  .ai { align-self: flex-start; background: rgba(20,22,42,0.9); border: 1px solid rgba(139,92,246,0.3); }
+  .bar { display: flex; gap: 8px; padding: 10px 14px; background: #0a0a18; border-top: 1px solid rgba(139,92,246,0.3); }
+  input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(139,92,246,0.4); color: white; padding: 11px; border-radius: 10px; }
+  .send { background: linear-gradient(135deg, #8b5cf6, #06b6d4); border: none; color: white; padding: 0 18px; border-radius: 10px; font-weight: bold; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .card { width: 100%; max-width: 380px; background: #111326; border: 1px solid #8b5cf6; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 </style>
 </head>
 <body>
 <header>
-  <div><div class="brand">JEEVAN</div><div style="font-size:0.7rem;color:var(--muted)">PERSONAL AI • LIVE</div></div>
-  <div id="adbBadge" class="status-pill">ANDROID: READY</div>
-  <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
+  <div class="brand">JEEVAN</div>
+  <div class="pill">ANDROID: READY</div>
+  <button class="btn" onclick="openSet()">Settings</button>
 </header>
 <div class="orb-area">
-  <div id="orb" class="orb" onclick="toggleLive()">JEEVAN</div>
-  <div id="stateText" class="state-label">Tap orb to talk</div>
+  <div class="orb" onclick="startVoice()">JEEVAN</div>
+  <div id="st" style="margin-top:10px;color:#06b6d4;font-size:0.85rem;">Tap orb to speak</div>
 </div>
 <div class="chips">
-  <div class="chip" onclick="quickCmd('Home screen par jao')">🏠 Home</div>
-  <div class="chip" onclick="quickCmd('Screenshot lo')">📸 Screenshot</div>
-  <div class="chip" onclick="quickCmd('Torch on karo')">🔦 Torch</div>
-  <div class="chip" onclick="quickCmd('Open ChatGPT')">🤖 ChatGPT</div>
-  <div class="chip" onclick="quickCmd('Open WhatsApp')">💬 WhatsApp</div>
+  <button class="chip" onclick="runCmd('home screen par jao')">Home</button>
+  <button class="chip" onclick="runCmd('screenshot lo')">Screenshot</button>
+  <button class="chip" onclick="runCmd('torch on karo')">Torch On</button>
+  <button class="chip" onclick="runCmd('open chatgpt')">ChatGPT</button>
+  <button class="chip" onclick="runCmd('open whatsapp')">WhatsApp</button>
 </div>
-<div id="chat" class="chat-box"><div class="msg ai">नमस्ते बॉस! ऊपर गोले पर टैप करें या नीचे लिखें।</div></div>
-<div class="input-bar">
-  <input id="txtInput" type="text" placeholder="यहाँ लिखें..." onkeydown="if(event.key==='Enter')sendText()">
-  <button class="send-btn" onclick="sendText()">Send</button>
+<div id="chat" class="chat"><div class="msg ai">नमस्ते बॉस! बोलने के लिए गोले पर टैप करें या नीचे लिखें।</div></div>
+<div class="bar">
+  <input id="inp" type="text" placeholder="यहाँ लिखें...">
+  <button class="send" onclick="sendTxt()">Send</button>
 </div>
-<div id="settingsModal" class="modal">
-  <div class="modal-card">
-    <h3 style="color:#c084fc">JEEVAN Settings</h3>
-    <input id="apiKeyInput" type="password" placeholder="Gemini API Key (AIzaSy...)">
-    <div id="adbDetail" style="font-size:0.78rem;color:var(--cyan);"></div>
+<div id="mod" class="modal">
+  <div class="card">
+    <h3>Gemini API Key</h3>
+    <input id="keyInp" type="password" placeholder="AIzaSy...">
     <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button class="chip" onclick="toggleSettings()">Close</button>
-      <button class="send-btn" style="padding:10px 18px;" onclick="saveSettings()">Save</button>
+      <button class="btn" onclick="closeSet()">Close</button>
+      <button class="send" style="padding:8px 16px;" onclick="saveKey()">Save</button>
     </div>
   </div>
 </div>
 <script>
-const TOOLS = [{ functionDeclarations: [
-  { name: "open_app", description: "Open app", parameters: { type: "OBJECT", properties: { name: { type: "STRING" } }, required: ["name"] } },
-  { name: "send_whatsapp", description: "Send WhatsApp", parameters: { type: "OBJECT", properties: { number: { type: "STRING" }, message: { type: "STRING" } }, required: ["number", "message"] } },
-  { name: "call", description: "Call number", parameters: { type: "OBJECT", properties: { number: { type: "STRING" } }, required: ["number"] } },
-  { name: "set_alarm", description: "Set alarm", parameters: { type: "OBJECT", properties: { hour: { type: "INTEGER" }, minute: { type: "INTEGER" } }, required: ["hour", "minute"] } },
-  { name: "set_timer", description: "Set timer", parameters: { type: "OBJECT", properties: { seconds: { type: "INTEGER" } }, required: ["seconds"] } },
-  { name: "phone_control", description: "Control torch, wifi, bluetooth, data, volume, battery, home, back, screenshot", parameters: { type: "OBJECT", properties: { action: { type: "STRING" }, state: { type: "STRING" } }, required: ["action"] } },
-  { name: "play_youtube", description: "Play YouTube", parameters: { type: "OBJECT", properties: { song: { type: "STRING" } }, required: ["song"] } },
-  { name: "ask_chatgpt", description: "Ask ChatGPT", parameters: { type: "OBJECT", properties: { prompt: { type: "STRING" } }, required: ["prompt"] } }
-]}];
-const SYS = "Tum Jeevan ho. User jo bhi phone ka kaam bole turant tool call karo aur chhota Hinglish jawab do.";
-let ws = null, audioCtx = null, mediaStream = null, processor = null, isLive = false, playQueue = [], isPlaying = false;
-
-function addMsg(t, c) { const b = document.getElementById('chat'), d = document.createElement('div'); d.className = 'msg ' + c; d.textContent = t; b.appendChild(d); b.scrollTop = b.scrollHeight; }
-function toggleSettings() { const m = document.getElementById('settingsModal'); m.classList.toggle('open'); if (m.classList.contains('open')) { document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_key') || ''; checkADB(); } }
-function saveSettings() { localStorage.setItem('gemini_key', document.getElementById('apiKeyInput').value.trim()); toggleSettings(); addMsg('Saved!', 'tool'); }
-async function checkADB() { try { const r = await fetch('/api/adb_status').then(x => x.json()); const b = document.getElementById('adbBadge'); b.textContent = r.ok ? 'ADB: ON' : 'ADB: OFF'; b.style.color = r.ok ? '#4ade80' : '#f87171'; document.getElementById('adbDetail').textContent = r.raw || ''; } catch (e) {} }
-
-async function runTool(name, args) {
-  addMsg('⚙ ' + name, 'tool');
-  if (window.AndroidBridge) {
-    if (name === 'open_app') return AndroidBridge.openApp(args.name || '');
-    if (name === 'send_whatsapp') return AndroidBridge.sendWhatsApp(args.number || '', args.message || '');
-    if (name === 'call') return AndroidBridge.callNum(args.number || '');
-    if (name === 'phone_control') return AndroidBridge.control(args.action || '', args.state || 'on');
-  } addMsg('⚙ ' + name, 'tool'); const r = await fetch('/api/tool', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, args }) }).then(x => x.json()); return r.result || 'Done'; }
-async function toggleLive() {
-  if (isLive) { stopLive(); return; }
-  const key = localStorage.getItem('gemini_key');
-  if (!key) { toggleSettings(); return; }
-  document.getElementById('stateText').textContent = 'Connecting...';
-  ws = new WebSocket("wss://generativelanguage.googleapis.com/ws/googleapis.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(key))));
-  ws.onopen = async () => {
-    isLive = true; document.getElementById('orb').classList.add('listening'); document.getElementById('stateText').textContent = 'Sun raha hoon...';
-    ws.send(JSON.stringify({ setup: { model: "models/gemini-2.0-flash-exp", generationConfig: { responseModalities: ["AUDIO"] }, systemInstruction: { parts: [{ text: SYS }] }, tools: TOOLS } }));
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
-    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } });
-    const src = audioCtx.createMediaStreamSource(mediaStream); processor = audioCtx.createScriptProcessor(4096, 1, 1);
-    processor.onaudioprocess = (e) => { if (!isLive || ws.readyState !== 1) return; const f = e.inputBuffer.getChannelData(0), i16 = new Int16Array(f.length); for (let i = 0; i < f.length; i++) i16[i] = f[i] * 32767; ws.send(JSON.stringify({ realtimeInput: { mediaChunks: [{ mimeType: "audio/pcm;rate=16000", data: btoa(String.fromCharCode(...new Uint8Array(i16.buffer))) }] } })); };
-    src.connect(processor); processor.connect(audioCtx.destination);
-  };
-  ws.onmessage = async (ev) => {
-    const d = JSON.parse(ev.data instanceof Blob ? await ev.data.text() : ev.data);
-    if (d.serverContent?.modelTurn?.parts) for (const p of d.serverContent.modelTurn.parts) { if (p.text) addMsg(p.text, 'ai'); if (p.inlineData?.data) { const b = atob(p.inlineData.data), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const i16 = new Int16Array(u.buffer), f = new Float32Array(i16.length); for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768; playQueue.push(f); if (!isPlaying) playNext(); } }
-    if (d.toolCall?.functionCalls) { const res = []; for (const fc of d.toolCall.functionCalls) { const out = await runTool(fc.name, fc.args || {}); addMsg(out, 'ai'); res.push({ id: fc.id, name: fc.name, response: { result: out } }); } ws.send(JSON.stringify({ toolResponse: { functionResponses: res } })); }
-  };
-  ws.onclose = (e) => { addMsg("Closed: " + e.code + " " + (e.reason||""), "tool"); stopLive(); };
+function add(t, c) {
+  var b = document.getElementById('chat'), d = document.createElement('div');
+  d.className = 'msg ' + c; d.textContent = t; b.appendChild(d); b.scrollTop = b.scrollHeight;
 }
-function stopLive() { isLive = false; document.getElementById('orb').classList.remove('listening'); document.getElementById('stateText').textContent = 'Tap orb to talk'; if (processor) processor.disconnect(); if (mediaStream) mediaStream.getTracks().forEach(t => t.stop()); if (ws) ws.close(); }
-function playNext() { if (!playQueue.length) { isPlaying = false; return; } isPlaying = true; const c = playQueue.shift(), buf = audioCtx.createBuffer(1, c.length, 24000); buf.getChannelData(0).set(c); const s = audioCtx.createBufferSource(); s.buffer = buf; s.connect(audioCtx.destination); s.onended = playNext; s.start(); }
-function quickCmd(t) { document.getElementById('txtInput').value = t; sendText(); }
-function sendText() { const i = document.getElementById('txtInput'), t = i.value.trim(); if (!t) return; i.value = ''; addMsg(t, 'user'); if (ws && ws.readyState === 1) ws.send(JSON.stringify({ clientContent: { turns: [{ role: "user", parts: [{ text: t }] }], turnComplete: true } })); else addMsg('पहले ऊपर गोले पर टैप करें।', 'tool'); }
-</script></body></html>
+function openSet() {
+  document.getElementById('keyInp').value = localStorage.getItem('gkey') || '';
+  document.getElementById('mod').style.display = 'flex';
+}
+function closeSet() { document.getElementById('mod').style.display = 'none'; }
+function saveKey() {
+  localStorage.setItem('gkey', document.getElementById('keyInp').value.trim());
+  closeSet(); add('API Key Saved!', 'ai');
+}
+function startVoice() {
+  document.getElementById('st').textContent = 'Listening...';
+  if (window.AndroidBridge) AndroidBridge.listenVoice();
+}
+function sendTxt() {
+  var i = document.getElementById('inp'), t = i.value.trim();
+  if (!t) return; i.value = ''; runCmd(t);
+}
+async function runCmd(t) {
+  add(t, 'user');
+  document.getElementById('st').textContent = 'Processing...';
+  var low = t.toLowerCase();
+  if (window.AndroidBridge) {
+    if (low.includes('home') || low.includes('होम')) { add(AndroidBridge.control('home','on'), 'ai'); return; }
+    if (low.includes('back') || low.includes('बैक')) { add(AndroidBridge.control('back','on'), 'ai'); return; }
+    if (low.includes('screenshot') || low.includes('स्क्रीनशॉट')) { add(AndroidBridge.control('screenshot','on'), 'ai'); return; }
+    if (low.includes('torch') || low.includes('टॉर्च')) { add(AndroidBridge.control('torch', low.includes('off')||low.includes('बंद')?'off':'on'), 'ai'); return; }
+    if (low.includes('open ') || low.includes('खोलो') || low.includes('kholo')) {
+      var app = low.replace(/open|खोलो|kholo|app/g, '').trim();
+      add(AndroidBridge.openApp(app), 'ai'); return;
+    }
+    if (low.includes('call') || low.includes('कॉल')) {
+      var num = low.replace(/\D/g, '');
+      if (num) { add(AndroidBridge.callNum(num), 'ai'); return; }
+    }
+    if (low.includes('whatsapp') && (low.includes('send') || low.includes('भेजो') || low.includes('bhejo'))) {
+      var m = t.match(/(\d{10,12})/);
+      if (m) {
+        var msg = t.replace(m[0], '').replace(/whatsapp|par|per|message|send|भेजो|bhejo|ko/gi, '').trim() || 'Hello';
+        add(AndroidBridge.sendWhatsApp(m[0], msg), 'ai'); return;
+      }
+    }
+  }
+  var key = localStorage.getItem('gkey');
+  if (!key) { add('पहले Settings में Gemini API Key डालें।', 'ai'); return; }
+  try {
+    var ep = 'https://' + 'generativelanguage.' + 'https://googleapis.com' + encodeURIComponent(key);
+    var r = await fetch(ep, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ contents: [{ parts: [{ text: 'Tum Jeevan ho, ek smart Hindi voice assistant. Chhota jawab do: ' + t }] }] })
+    });
+    var j = await r.json();
+    var ans = j.candidates[0].content.parts[0].text;
+    add(ans, 'ai');
+    if (window.AndroidBridge) AndroidBridge.speak(ans);
+  } catch (e) { add('Error: ' + e.message, 'ai'); }
+  document.getElementById('st').textContent = 'Tap orb to speak';
+}
+</script>
+</body>
+</html>
