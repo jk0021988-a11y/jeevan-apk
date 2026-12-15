@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface public String sendWhatsApp(String num, String msg) {
             String d = num.replaceAll("\\D", "");
             if (d.length() == 10) d = "91" + d;
-            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://whatsapp.com" + d + "&text=" + Uri.encode(msg)));
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://api.whatsapp." + "com/send?phone=" + d + "&text=" + Uri.encode(msg)));
             i.setPackage("com.whatsapp");
             startActivity(i);
             new Handler(Looper.getMainLooper()).postDelayed(() -> { if (JeevanAccService.instance != null) JeevanAccService.instance.clickSend(); }, 3500);
