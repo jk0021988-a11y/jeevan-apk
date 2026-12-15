@@ -1,124 +1,85 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { background: radial-gradient(circle at 50% 20%, #19133d 0%, #070712 75%); color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid rgba(139,92,246,0.3); }
-  .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 2px; color: #c084fc; }
-  .pill { font-size: 0.72rem; padding: 4px 10px; border-radius: 99px; background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.4); }
-  .btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(139,92,246,0.4); color: white; padding: 8px 12px; border-radius: 10px; }
-  .orb-area { flex: 0 0 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .orb { width: 115px; height: 115px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #38bdf8, #8b5cf6 55%, #3b0764); box-shadow: 0 0 35px rgba(139,92,246,0.7); display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: 2px; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px; }
-  .chip { white-space: nowrap; font-size: 0.8rem; padding: 8px 14px; border-radius: 99px; background: rgba(20,22,42,0.85); border: 1px solid rgba(139,92,246,0.4); color: white; }
-  .chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.92rem; }
-  .user { align-self: flex-end; background: #5b21b6; }
-  .ai { align-self: flex-start; background: rgba(20,22,42,0.9); border: 1px solid rgba(139,92,246,0.3); }
-  .bar { display: flex; gap: 8px; padding: 10px 14px; background: #0a0a18; border-top: 1px solid rgba(139,92,246,0.3); }
-  input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(139,92,246,0.4); color: white; padding: 11px; border-radius: 10px; }
-  .send { background: linear-gradient(135deg, #8b5cf6, #06b6d4); border: none; color: white; padding: 0 18px; border-radius: 10px; font-weight: bold; }
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 20px; }
-  .card { width: 100%; max-width: 380px; background: #111326; border: 1px solid #8b5cf6; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">JEEVAN</div>
-  <div class="pill">ANDROID: READY</div>
-  <button class="btn" onclick="openSet()">Settings</button>
-</header>
-<div class="orb-area">
-  <div class="orb" onclick="startVoice()">JEEVAN</div>
-  <div id="st" style="margin-top:10px;color:#06b6d4;font-size:0.85rem;">Tap orb to speak</div>
-</div>
-<div class="chips">
-  <button class="chip" onclick="runCmd('home screen par jao')">Home</button>
-  <button class="chip" onclick="runCmd('screenshot lo')">Screenshot</button>
-  <button class="chip" onclick="runCmd('torch on karo')">Torch On</button>
-  <button class="chip" onclick="runCmd('open chatgpt')">ChatGPT</button>
-  <button class="chip" onclick="runCmd('open whatsapp')">WhatsApp</button>
-</div>
-<div id="chat" class="chat"><div class="msg ai">नमस्ते बॉस! बोलने के लिए गोले पर टैप करें या नीचे लिखें।</div></div>
-<div class="bar">
-  <input id="inp" type="text" placeholder="यहाँ लिखें...">
-  <button class="send" onclick="sendTxt()">Send</button>
-</div>
-<div id="mod" class="modal">
-  <div class="card">
-    <h3>Gemini API Key</h3>
-    <input id="keyInp" type="password" placeholder="AIzaSy...">
-    <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button class="btn" onclick="closeSet()">Close</button>
-      <button class="send" style="padding:8px 16px;" onclick="saveKey()">Save</button>
-    </div>
-  </div>
-</div>
-<script>
-function add(t, c) {
-  var b = document.getElementById('chat'), d = document.createElement('div');
-  d.className = 'msg ' + c; d.textContent = t; b.appendChild(d); b.scrollTop = b.scrollHeight;
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#090919;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #4c1d95}
+.btn{background:#1e1b4b;border:1px solid #7c3aed;color:#fff;padding:7px 11px;border-radius:10px}
+.orb{width:90px;height:90px;border-radius:50%;background:radial-gradient(#38bdf8,#8b5cf6,#3b0764);box-shadow:0 0 30px #8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:bold;margin:14px auto 6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px}.chip{white-space:nowrap;font-size:12px;padding:6px 11px;border-radius:99px;background:#17153b;border:1px solid #7c3aed;color:#fff}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.msg{max-width:85%;padding:9px 13px;border-radius:12px;font-size:14px}
+.user{align-self:flex-end;background:#5b21b6}.ai{align-self:flex-start;background:#17153b;border:1px solid #4c1d95}
+.bar{display:flex;gap:6px;padding:10px;background:#050510}input,select{background:#17153b;border:1px solid #7c3aed;color:#fff;padding:9px;border-radius:9px;width:100%}
+.send{background:#7c3aed;border:none;color:#fff;padding:0 15px;border-radius:9px;font-weight:bold}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.card{width:100%;max-width:380px;background:#111029;border:1px solid #8b5cf6;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+</style></head><body>
+<header><button class="btn" onclick="om('menu')">☰</button><b style="color:#c084fc">JEEVAN V10 (20-IN-1)</b><button class="btn" onclick="om('set')">⚙️</button></header>
+<div class="orb" onclick="sv()">JEEVAN</div><div id="st" style="text-align:center;color:#38bdf8;font-size:12px;margin-bottom:6px">Say Hey Jeevan anytime</div>
+<div class="chips"><button class="chip" onclick="rc('good morning jeevan')">☀️ Briefing</button><button class="chip" onclick="rc('home screen par jao')">🏠 Home</button><button class="chip" onclick="rc('screen padho')">👁️ Read Screen</button><button class="chip" onclick="document.getElementById('cf').click()">📷 Camera</button><button class="chip" onclick="rc('auto scroll on')">🎞️ Reels</button><button class="chip" onclick="rc('last message padho')">📩 Msg</button><button class="chip" onclick="rc('clipboard padho')">📋 Clip</button><button class="chip" onclick="rc('system health batao')">🔋 Health</button><button class="chip" onclick="om('note')">📒 Notes</button><button class="chip" onclick="rc('torch on karo')">🔦 Torch</button></div>
+<div id="chat" class="chat"><div class="msg ai">नमस्ते बॉस! सभी 20 प्रो-लेवल फीचर्स तैयार हैं।</div></div>
+<div class="bar"><button class="btn" onclick="document.getElementById('cf').click()">📷</button><input id="inp" placeholder="आदेश दें..." onkeydown="if(event.key==='Enter')stx()"><button class="send" onclick="stx()">Send</button></div>
+<div id="menu" class="mod" onclick="if(event.target===this)cm('menu')"><div class="card"><h3>20 Pro Features</h3><button class="btn" onclick="cm('menu');rc('good morning jeevan')">☀️ Morning Briefing</button><button class="btn" onclick="cm('menu');om('mem')">🧠 Memories</button><button class="btn" onclick="cm('menu');om('note')">📒 Smart Notes</button><button class="btn" onclick="cm('menu');om('auto')">🚗 Driving Auto-Reply</button><button class="btn" onclick="cm('menu');rc('auto scroll on')">🎞️ Start Reels Scroll</button><button class="btn" onclick="cm('menu');rc('auto scroll off')">⏹️ Stop Reels Scroll</button><button class="btn" onclick="cm('menu');rc('clipboard padho')">📋 Read Clipboard</button><button class="btn" onclick="cm('menu');om('set')">⚙️ Settings & SOS</button></div></div>
+<div id="set" class="mod"><div class="card"><h3>Settings & SOS</h3><input id="ki" type="password" placeholder="Gemini API Key (AIzaSy...)"><input id="si" placeholder="Emergency SOS Number"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('set')">Close</button><button class="send" style="padding:8px 14px" onclick="ss()">Save</button></div></div></div>
+<div id="auto" class="mod"><div class="card"><h3>WhatsApp Auto-Reply</h3><input id="ri" placeholder="Auto-reply message"><div style="display:flex;gap:8px"><button class="send" style="padding:9px;flex:1" onclick="ta(true)">ON</button><button class="btn" style="padding:9px;flex:1" onclick="ta(false)">OFF</button></div><button class="btn" onclick="cm('auto')">Close</button></div></div>
+<div id="mem" class="mod"><div class="card"><h3>Memories</h3><div id="ml" style="font-size:13px"></div><input id="mi" placeholder="याद रखवाएं..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('mem')">Close</button><button class="send" style="padding:8px 14px" onclick="am()">Add</button></div></div></div>
+<div id="note" class="mod"><div class="card"><h3>Smart Notes</h3><div id="nl" style="font-size:13px"></div><input id="ni" placeholder="नया नोट..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('note')">Close</button><button class="send" style="padding:8px 14px" onclick="an()">Save</button></div></div></div>
+<input id="cf" type="file" accept="image/*" capture="environment" style="display:none" onchange="hc(this)"><script>
+var stmr=null,B=window.AndroidBridge;
+function add(t,c){var b=document.getElementById('chat'),d=document.createElement('div');d.className='msg '+c;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}
+function om(i){if(i==='set'){document.getElementById('ki').value=localStorage.getItem('gkey')||'';document.getElementById('si').value=localStorage.getItem('sos')||''}if(i==='mem')rm();if(i==='note')rn();document.getElementById(i).style.display='flex'}
+function cm(i){document.getElementById(i).style.display='none'}
+function ss(){localStorage.setItem('gkey',document.getElementById('ki').value.trim());localStorage.setItem('sos',document.getElementById('si').value.trim());cm('set');add('Saved!','ai')}
+function ta(o){var t=document.getElementById('ri').value||'Busy hoon, baad mein baat karta hoon.';if(B)B.setAutoReply(o,t);cm('auto');add('Auto-Reply '+(o?'ON':'OFF'),'ai')}
+function rm(){var m=JSON.parse(localStorage.getItem('m')||'[]');document.getElementById('ml').innerHTML=m.join('<br>')||'Empty'}
+function am(){var v=document.getElementById('mi').value;if(!v)return;var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(v);localStorage.setItem('m',JSON.stringify(m));document.getElementById('mi').value='';rm()}
+function rn(){var n=JSON.parse(localStorage.getItem('n')||'[]');document.getElementById('nl').innerHTML=n.join('<br>')||'Empty'}
+function an(){var v=document.getElementById('ni').value;if(!v)return;var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(v);localStorage.setItem('n',JSON.stringify(n));document.getElementById('ni').value='';rn()}
+function hc(inp){if(!inp.files||!inp.files[0])return;var r=new FileReader();r.onload=async e=>{add('📷 Scanning...','user');await ask('Is photo mein kya hai Hindi mein batao',e.target.result.split(',')[1])};r.readAsDataURL(inp.files[0])}
+function sv(){document.getElementById('st').textContent='Listening...';if(B)B.listenVoice()}
+function stx(){var i=document.getElementById('inp'),t=i.value.trim();if(!t)return;i.value='';rc(t)}
+async function rc(t){
+add(t,'user');var l=t.toLowerCase();
+if(l.includes('yaad rakh')){var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(t);localStorage.setItem('m',JSON.stringify(m));add('याद रख लिया बॉस!','ai');if(B)B.speak('याद रख लिया बॉस');return}
+if(l.includes('note likho')){var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(t);localStorage.setItem('n',JSON.stringify(n));add('नोट सेव हो गया!','ai');if(B)B.speak('नोट सेव हो गया');return}
+if(l.includes('auto scroll on')||l.includes('reels')){if(stmr)clearInterval(stmr);stmr=setInterval(()=>{if(B)B.control('scroll','down')},8000);add('Reels Scroll ON','ai');return}
+if(l.includes('auto scroll off')||l.includes('scroll roko')){clearInterval(stmr);add('Reels Scroll OFF','ai');return}
+if(B){
+if(l.includes('good morning')||l.includes('briefing')){var b='गुड मॉर्निंग बॉस! '+B.getSystemHealth()+' आखिरी मैसेज: '+B.getLastNotif();add(b,'ai');B.speak(b);return}
+if(l.includes('battery')||l.includes('health')){var h=B.getSystemHealth();add(h,'ai');B.speak(h);return}
+if(l.includes('clipboard')){var c=B.getClipboard();add(c,'ai');B.speak(c);return}
+if(l.includes('calendar')||l.includes('reminder')){add(B.addCalendarEvent(t),'ai');return}
+if(l.includes('rasta')||l.includes('map')){add(B.navigateTo(t.replace(/ka rasta|dikhao|map/gi,'').trim()),'ai');return}
+if(l.includes('google')||l.includes('search')){add(B.webSearch(t.replace(/google|par|search|karo/gi,'').trim()),'ai');return}
+if(l.includes('next song')||l.includes('pause')){add(B.control('media',l.includes('next')?'next':'pause'),'ai');return}
+if(l.includes('sos')||l.includes('emergency')){add(B.triggerSOS(localStorage.getItem('sos')||'112'),'ai');return}
+if(l.includes('last message')){var m2=B.getLastNotif();add(m2,'ai');B.speak(m2);return}
+if(l.includes('home')){add(B.control('home','on'),'ai');return}
+if(l.includes('back')){add(B.control('back','on'),'ai');return}
+if(l.includes('scroll')){add(B.control('scroll','down'),'ai');return}
+if(l.includes('screenshot')){add(B.control('screenshot','on'),'ai');return}
+if(l.includes('torch')){add(B.control('torch',l.includes('off')?'off':'on'),'ai');return}
+if(l.includes('volume')){add(B.control('volume',l.includes('kam')||l.includes('down')?'down':'up'),'ai');return}
+if(l.includes('click ')){add(B.control('click',t.replace(/click|par|karo/gi,'').trim()),'ai');return}
+if(l.includes('type ')){add(B.control('type',t.replace(/type|karo/gi,'').trim()),'ai');return}
+if(l.includes('youtube')){add(B.playYoutube(t.replace(/youtube|par|play|chalao/gi,'').trim()),'ai');return}
+if(l.includes('alarm')){var a=l.match(/(\d{1,2}):(\d{2})/);if(a){add(B.setAlarm(+a[1],+a[2]),'ai');return}}
+if(l.includes('timer')){var tm=l.match(/(\d+)/);if(tm){add(B.setTimer(l.includes('min')?+tm[1]*60:+tm[1]),'ai');return}}
+if(l.includes('sms')&&l.includes('ko')){var sp=t.split(/ko/i);add(B.sendSMS(sp[0].replace(/sms|send/gi,'').trim(),sp[1]||'Hi'),'ai');return}
+if(l.includes('whatsapp')&&l.includes('ko')){var wp=t.split(/ko/i);add(B.sendWhatsApp(wp[0].replace(/whatsapp|par|message|send/gi,'').trim(),wp[1]||'Hi'),'ai');return}
+if(l.includes('call')){add(B.callNum(t.replace(/call|lagao|karo|ko/gi,'').trim()),'ai');return}
+if(l.includes('open ')){add(B.openApp(l.replace('open ','').trim()),'ai');return}
+if(l.includes('screen')&&l.includes('padho')){await ask('Screen text: '+B.control('read','')+' ka saar Hindi mein batao',null);return}
 }
-function openSet() {
-  document.getElementById('keyInp').value = localStorage.getItem('gkey') || '';
-  document.getElementById('mod').style.display = 'flex';
+await ask(t,null);
 }
-function closeSet() { document.getElementById('mod').style.display = 'none'; }
-function saveKey() {
-  localStorage.setItem('gkey', document.getElementById('keyInp').value.trim());
-  closeSet(); add('API Key Saved!', 'ai');
+async function ask(p,img){
+var k=localStorage.getItem('gkey');if(!k){add('Settings mein API Key dalein','ai');return}
+var pts=[{text:'Tum Jeevan ho (20-in-1 Pro Hindi Assistant). Agar app kholna ho to ACTION:OPEN:name likho, warna chhota Hindi jawab do. User: '+p}];
+if(img)pts.push({inline_data:{mime_type:'image/jpeg',data:img}});
+try{
+var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:pts}]})});
+var j=await r.json(),ans=j.candidates[0].content.parts[0].text;
+if(B&&ans.startsWith('ACTION:OPEN:'))ans=B.openApp(ans.split(':')[2]);
+add(ans,'ai');if(B)B.speak(ans);
+}catch(e){add('Error: '+e.message,'ai')}
+document.getElementById('st').textContent='Say Hey Jeevan anytime';
 }
-function startVoice() {
-  document.getElementById('st').textContent = 'Listening...';
-  if (window.AndroidBridge) AndroidBridge.listenVoice();
-}
-function sendTxt() {
-  var i = document.getElementById('inp'), t = i.value.trim();
-  if (!t) return; i.value = ''; runCmd(t);
-}
-async function runCmd(t) {
-  add(t, 'user');
-  document.getElementById('st').textContent = 'Processing...';
-  var low = t.toLowerCase();
-  if (window.AndroidBridge) {
-    if (low.includes('home') || low.includes('होम')) { add(AndroidBridge.control('home','on'), 'ai'); return; }
-    if (low.includes('back') || low.includes('बैक')) { add(AndroidBridge.control('back','on'), 'ai'); return; }
-    if (low.includes('screenshot') || low.includes('स्क्रीनशॉट')) { add(AndroidBridge.control('screenshot','on'), 'ai'); return; }
-    if (low.includes('torch') || low.includes('टॉर्च')) { add(AndroidBridge.control('torch', low.includes('off')||low.includes('बंद')?'off':'on'), 'ai'); return; }
-    if (low.includes('open ') || low.includes('खोलो') || low.includes('kholo')) {
-      var app = low.replace(/open|खोलो|kholo|app/g, '').trim();
-      add(AndroidBridge.openApp(app), 'ai'); return;
-    }
-    if (low.includes('call') || low.includes('कॉल')) {
-      var num = low.replace(/\D/g, '');
-      if (num) { add(AndroidBridge.callNum(num), 'ai'); return; }
-    }
-    if (low.includes('whatsapp') && (low.includes('send') || low.includes('भेजो') || low.includes('bhejo'))) {
-      var m = t.match(/(\d{10,12})/);
-      if (m) {
-        var msg = t.replace(m[0], '').replace(/whatsapp|par|per|message|send|भेजो|bhejo|ko/gi, '').trim() || 'Hello';
-        add(AndroidBridge.sendWhatsApp(m[0], msg), 'ai'); return;
-      }
-    }
-  }
-  var key = localStorage.getItem('gkey');
-  if (!key) { add('पहले Settings में Gemini API Key डालें।', 'ai'); return; }
-  try {
-    var ep = 'https://' + 'generativelanguage.' + 'https://googleapis.com' + encodeURIComponent(key);
-    var r = await fetch(ep, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ contents: [{ parts: [{ text: 'Tum Jeevan ho, ek smart Hindi voice assistant. Chhota jawab do: ' + t }] }] })
-    });
-    var j = await r.json();
-    var ans = j.candidates[0].content.parts[0].text;
-    add(ans, 'ai');
-    if (window.AndroidBridge) AndroidBridge.speak(ans);
-  } catch (e) { add('Error: ' + e.message, 'ai'); }
-  document.getElementById('st').textContent = 'Tap orb to speak';
-}
-</script>
-</body>
-</html>
+</script></body></html>
