@@ -35,7 +35,7 @@
 <body>
 <header>
   <div><div class="brand">JEEVAN</div><div style="font-size:0.7rem;color:var(--muted)">PERSONAL AI • LIVE</div></div>
-  <div id="adbBadge" class="status-pill">ADB: Checking...</div>
+  <div id="adbBadge" class="status-pill">ANDROID: READY</div>
   <button class="icon-btn" onclick="toggleSettings()">⚙️</button>
 </header>
 <div class="orb-area">
@@ -83,7 +83,7 @@ function addMsg(t, c) { const b = document.getElementById('chat'), d = document.
 function toggleSettings() { const m = document.getElementById('settingsModal'); m.classList.toggle('open'); if (m.classList.contains('open')) { document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_key') || ''; checkADB(); } }
 function saveSettings() { localStorage.setItem('gemini_key', document.getElementById('apiKeyInput').value.trim()); toggleSettings(); addMsg('Saved!', 'tool'); }
 async function checkADB() { try { const r = await fetch('/api/adb_status').then(x => x.json()); const b = document.getElementById('adbBadge'); b.textContent = r.ok ? 'ADB: ON' : 'ADB: OFF'; b.style.color = r.ok ? '#4ade80' : '#f87171'; document.getElementById('adbDetail').textContent = r.raw || ''; } catch (e) {} }
-setInterval(checkADB, 8000); checkADB();
+
 async function runTool(name, args) {
   addMsg('⚙ ' + name, 'tool');
   if (window.AndroidBridge) {
@@ -112,7 +112,7 @@ async function toggleLive() {
     if (d.serverContent?.modelTurn?.parts) for (const p of d.serverContent.modelTurn.parts) { if (p.text) addMsg(p.text, 'ai'); if (p.inlineData?.data) { const b = atob(p.inlineData.data), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); const i16 = new Int16Array(u.buffer), f = new Float32Array(i16.length); for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768; playQueue.push(f); if (!isPlaying) playNext(); } }
     if (d.toolCall?.functionCalls) { const res = []; for (const fc of d.toolCall.functionCalls) { const out = await runTool(fc.name, fc.args || {}); addMsg(out, 'ai'); res.push({ id: fc.id, name: fc.name, response: { result: out } }); } ws.send(JSON.stringify({ toolResponse: { functionResponses: res } })); }
   };
-  ws.onclose = stopLive;
+  ws.onclose = (e) => { addMsg("Closed: " + e.code + " " + (e.reason||""), "tool"); stopLive(); };
 }
 function stopLive() { isLive = false; document.getElementById('orb').classList.remove('listening'); document.getElementById('stateText').textContent = 'Tap orb to talk'; if (processor) processor.disconnect(); if (mediaStream) mediaStream.getTracks().forEach(t => t.stop()); if (ws) ws.close(); }
 function playNext() { if (!playQueue.length) { isPlaying = false; return; } isPlaying = true; const c = playQueue.shift(), buf = audioCtx.createBuffer(1, c.length, 24000); buf.getChannelData(0).set(c); const s = audioCtx.createBufferSource(); s.buffer = buf; s.connect(audioCtx.destination); s.onended = playNext; s.start(); }
