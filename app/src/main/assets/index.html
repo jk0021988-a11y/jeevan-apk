@@ -97,7 +97,7 @@ async function toggleLive() {
   const key = localStorage.getItem('gemini_key');
   if (!key) { toggleSettings(); return; }
   document.getElementById('stateText').textContent = 'Connecting...';
-  ws = new WebSocket("wss://generativelanguage.https://googleapis.com" + encodeURIComponent(key)));
+  ws = new WebSocket("wss://generativelanguage.googleapis.com/ws/googleapis.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(key))));
   ws.onopen = async () => {
     isLive = true; document.getElementById('orb').classList.add('listening'); document.getElementById('stateText').textContent = 'Sun raha hoon...';
     ws.send(JSON.stringify({ setup: { model: "models/gemini-2.0-flash-exp", generationConfig: { responseModalities: ["AUDIO"] }, systemInstruction: { parts: [{ text: SYS }] }, tools: TOOLS } }));
