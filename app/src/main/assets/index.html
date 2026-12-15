@@ -84,7 +84,14 @@ function toggleSettings() { const m = document.getElementById('settingsModal'); 
 function saveSettings() { localStorage.setItem('gemini_key', document.getElementById('apiKeyInput').value.trim()); toggleSettings(); addMsg('Saved!', 'tool'); }
 async function checkADB() { try { const r = await fetch('/api/adb_status').then(x => x.json()); const b = document.getElementById('adbBadge'); b.textContent = r.ok ? 'ADB: ON' : 'ADB: OFF'; b.style.color = r.ok ? '#4ade80' : '#f87171'; document.getElementById('adbDetail').textContent = r.raw || ''; } catch (e) {} }
 setInterval(checkADB, 8000); checkADB();
-async function runTool(name, args) { addMsg('⚙ ' + name, 'tool'); const r = await fetch('/api/tool', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, args }) }).then(x => x.json()); return r.result || 'Done'; }
+async function runTool(name, args) {
+  addMsg('⚙ ' + name, 'tool');
+  if (window.AndroidBridge) {
+    if (name === 'open_app') return AndroidBridge.openApp(args.name || '');
+    if (name === 'send_whatsapp') return AndroidBridge.sendWhatsApp(args.number || '', args.message || '');
+    if (name === 'call') return AndroidBridge.callNum(args.number || '');
+    if (name === 'phone_control') return AndroidBridge.control(args.action || '', args.state || 'on');
+  } addMsg('⚙ ' + name, 'tool'); const r = await fetch('/api/tool', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, args }) }).then(x => x.json()); return r.result || 'Done'; }
 async function toggleLive() {
   if (isLive) { stopLive(); return; }
   const key = localStorage.getItem('gemini_key');
