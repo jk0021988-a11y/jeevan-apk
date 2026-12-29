@@ -1,188 +1,343 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#090919;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #4c1d95}
-.btn{background:#1e1b4b;border:1px solid #7c3aed;color:#fff;padding:7px 11px;border-radius:10px}
-.orb{width:90px;height:90px;border-radius:50%;background:radial-gradient(#38bdf8,#8b5cf6,#3b0764);box-shadow:0 0 30px #8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:bold;margin:14px auto 6px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px}.chip{white-space:nowrap;font-size:12px;padding:6px 11px;border-radius:99px;background:#17153b;border:1px solid #7c3aed;color:#fff}
-.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.msg{max-width:85%;padding:9px 13px;border-radius:12px;font-size:14px}
-.user{align-self:flex-end;background:#5b21b6}.ai{align-self:flex-start;background:#17153b;border:1px solid #4c1d95}
-.bar{display:flex;gap:6px;padding:10px;background:#050510}input,select{background:#17153b;border:1px solid #7c3aed;color:#fff;padding:9px;border-radius:9px;width:100%}
-.send{background:#7c3aed;border:none;color:#fff;padding:0 15px;border-radius:9px;font-weight:bold}
-.mod{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.card{width:100%;max-width:380px;background:#111029;border:1px solid #8b5cf6;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-</style></head><body>
-<header><button class="btn" onclick="om('menu')">☰</button><b style="color:#c084fc">JEEVAN V10 (20-IN-1)</b><button class="btn" onclick="om('set')">⚙️</button></header>
-<div class="orb" onclick="sv()">JEEVAN</div><div id="st" style="text-align:center;color:#38bdf8;font-size:12px;margin-bottom:6px">Say Hey Jeevan anytime</div>
-<div class="chips"><button class="chip" onclick="rc('good morning jeevan')">☀️ Briefing</button><button class="chip" onclick="rc('home screen par jao')">🏠 Home</button><button class="chip" onclick="rc('screen padho')">👁️ Read Screen</button><button class="chip" onclick="document.getElementById('cf').click()">📷 Camera</button><button class="chip" onclick="rc('auto scroll on')">🎞️ Reels</button><button class="chip" onclick="rc('last message padho')">📩 Msg</button><button class="chip" onclick="rc('clipboard padho')">📋 Clip</button><button class="chip" onclick="rc('system health batao')">🔋 Health</button><button class="chip" onclick="om('note')">📒 Notes</button><button class="chip" onclick="rc('torch on karo')">🔦 Torch</button></div>
-<div id="chat" class="chat"><div class="msg ai">नमस्ते बॉस! सभी 20 प्रो-लेवल फीचर्स तैयार हैं।</div></div>
-<div class="bar"><button class="btn" onclick="document.getElementById('cf').click()">📷</button><input id="inp" placeholder="आदेश दें..." onkeydown="if(event.key==='Enter')stx()"><button class="send" onclick="stx()">Send</button></div>
-<div id="menu" class="mod" onclick="if(event.target===this)cm('menu')"><div class="card"><h3>20 Pro Features</h3><button class="btn" onclick="cm('menu');rc('good morning jeevan')">☀️ Morning Briefing</button><button class="btn" onclick="cm('menu');om('mem')">🧠 Memories</button><button class="btn" onclick="cm('menu');om('note')">📒 Smart Notes</button><button class="btn" onclick="cm('menu');om('auto')">🚗 Driving Auto-Reply</button><button class="btn" onclick="cm('menu');rc('auto scroll on')">🎞️ Start Reels Scroll</button><button class="btn" onclick="cm('menu');rc('auto scroll off')">⏹️ Stop Reels Scroll</button><button class="btn" onclick="cm('menu');rc('clipboard padho')">📋 Read Clipboard</button><button class="btn" onclick="cm('menu');om('set')">⚙️ Settings & SOS</button></div></div>
-<div id="set" class="mod"><div class="card"><h3>Settings & SOS</h3><input id="ki" type="password" placeholder="Gemini API Key (AIzaSy...)"><input id="si" placeholder="Emergency SOS Number"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('set')">Close</button><button class="send" style="padding:8px 14px" onclick="ss()">Save</button></div></div></div>
-<div id="auto" class="mod"><div class="card"><h3>WhatsApp Auto-Reply</h3><input id="ri" placeholder="Auto-reply message"><div style="display:flex;gap:8px"><button class="send" style="padding:9px;flex:1" onclick="ta(true)">ON</button><button class="btn" style="padding:9px;flex:1" onclick="ta(false)">OFF</button></div><button class="btn" onclick="cm('auto')">Close</button></div></div>
-<div id="mem" class="mod"><div class="card"><h3>Memories</h3><div id="ml" style="font-size:13px"></div><input id="mi" placeholder="याद रखवाएं..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('mem')">Close</button><button class="send" style="padding:8px 14px" onclick="am()">Add</button></div></div></div>
-<div id="note" class="mod"><div class="card"><h3>Smart Notes</h3><div id="nl" style="font-size:13px"></div><input id="ni" placeholder="नया नोट..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('note')">Close</button><button class="send" style="padding:8px 14px" onclick="an()">Save</button></div></div></div>
-<input id="cf" type="file" accept="image/*" capture="environment" style="display:none" onchange="hc(this)"><script>
-var stmr=null,B=window.AndroidBridge;
-function add(t,c){var b=document.getElementById('chat'),d=document.createElement('div');d.className='msg '+c;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}
-function om(i){if(i==='set'){document.getElementById('ki').value=localStorage.getItem('gkey')||'';document.getElementById('si').value=localStorage.getItem('sos')||''}if(i==='mem')rm();if(i==='note')rn();document.getElementById(i).style.display='flex'}
-function cm(i){document.getElementById(i).style.display='none'}
-function ss(){localStorage.setItem('gkey',document.getElementById('ki').value.trim());localStorage.setItem('sos',document.getElementById('si').value.trim());cm('set');add('Saved!','ai')}
-function ta(o){var t=document.getElementById('ri').value||'Busy hoon, baad mein baat karta hoon.';if(B)B.setAutoReply(o,t);cm('auto');add('Auto-Reply '+(o?'ON':'OFF'),'ai')}
-function rm(){var m=JSON.parse(localStorage.getItem('m')||'[]');document.getElementById('ml').innerHTML=m.join('<br>')||'Empty'}
-function am(){var v=document.getElementById('mi').value;if(!v)return;var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(v);localStorage.setItem('m',JSON.stringify(m));document.getElementById('mi').value='';rm()}
-function rn(){var n=JSON.parse(localStorage.getItem('n')||'[]');document.getElementById('nl').innerHTML=n.join('<br>')||'Empty'}
-function an(){var v=document.getElementById('ni').value;if(!v)return;var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(v);localStorage.setItem('n',JSON.stringify(n));document.getElementById('ni').value='';rn()}
-function hc(inp){if(!inp.files||!inp.files[0])return;var r=new FileReader();r.onload=async e=>{add('📷 Scanning...','user');await ask('Is photo mein kya hai Hindi mein batao',e.target.result.split(',')[1])};r.readAsDataURL(inp.files[0])}
-function sv(){document.getElementById('st').textContent='Listening...';if(B)B.listenVoice()}
-function stx(){var i=document.getElementById('inp'),t=i.value.trim();if(!t)return;i.value='';rc(t)}
-async function rc(t){
-add(t,'user');var l=t.toLowerCase();
-if(l.includes('yaad rakh')){var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(t);localStorage.setItem('m',JSON.stringify(m));add('याद रख लिया बॉस!','ai');if(B)B.speak('याद रख लिया बॉस');return}
-if(l.includes('note likho')){var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(t);localStorage.setItem('n',JSON.stringify(n));add('नोट सेव हो गया!','ai');if(B)B.speak('नोट सेव हो गया');return}
-if(l.includes('auto scroll on')||l.includes('reels')){if(stmr)clearInterval(stmr);stmr=setInterval(()=>{if(B)B.control('scroll','down')},8000);add('Reels Scroll ON','ai');return}
-if(l.includes('auto scroll off')||l.includes('scroll roko')){clearInterval(stmr);add('Reels Scroll OFF','ai');return}
-if(B){
-if(l.includes('good morning')||l.includes('briefing')){var b='गुड मॉर्निंग बॉस! '+B.getSystemHealth()+' आखिरी मैसेज: '+B.getLastNotif();add(b,'ai');B.speak(b);return}
-if(l.includes('battery')||l.includes('health')){var h=B.getSystemHealth();add(h,'ai');B.speak(h);return}
-if(l.includes('clipboard')){var c=B.getClipboard();add(c,'ai');B.speak(c);return}
-if(l.includes('calendar')||l.includes('reminder')){add(B.addCalendarEvent(t),'ai');return}
-if(l.includes('rasta')||l.includes('map')){add(B.navigateTo(t.replace(/ka rasta|dikhao|map/gi,'').trim()),'ai');return}
-if(l.includes('google')||l.includes('search')){add(B.webSearch(t.replace(/google|par|search|karo/gi,'').trim()),'ai');return}
-if(l.includes('next song')||l.includes('pause')){add(B.control('media',l.includes('next')?'next':'pause'),'ai');return}
-if(l.includes('sos')||l.includes('emergency')){add(B.triggerSOS(localStorage.getItem('sos')||'112'),'ai');return}
-if(l.includes('last message')){var m2=B.getLastNotif();add(m2,'ai');B.speak(m2);return}
-if(l.includes('home')){add(B.control('home','on'),'ai');return}
-if(l.includes('back')){add(B.control('back','on'),'ai');return}
-if(l.includes('scroll')){add(B.control('scroll','down'),'ai');return}
-if(l.includes('screenshot')){add(B.control('screenshot','on'),'ai');return}
-if(l.includes('torch')){add(B.control('torch',l.includes('off')?'off':'on'),'ai');return}
-if(l.includes('volume')){add(B.control('volume',l.includes('kam')||l.includes('down')?'down':'up'),'ai');return}
-if(l.includes('click ')){add(B.control('click',t.replace(/click|par|karo/gi,'').trim()),'ai');return}
-if(l.includes('type ')){add(B.control('type',t.replace(/type|karo/gi,'').trim()),'ai');return}
-if(l.includes('youtube')){add(B.playYoutube(t.replace(/youtube|par|play|chalao/gi,'').trim()),'ai');return}
-if(l.includes('alarm')){var a=l.match(/(\d{1,2}):(\d{2})/);if(a){add(B.setAlarm(+a[1],+a[2]),'ai');return}}
-if(l.includes('timer')){var tm=l.match(/(\d+)/);if(tm){add(B.setTimer(l.includes('min')?+tm[1]*60:+tm[1]),'ai');return}}
-if(l.includes('sms')&&l.includes('ko')){var sp=t.split(/ko/i);add(B.sendSMS(sp[0].replace(/sms|send/gi,'').trim(),sp[1]||'Hi'),'ai');return}
-if(l.includes('whatsapp')&&l.includes('ko')){var wp=t.split(/ko/i);add(B.sendWhatsApp(wp[0].replace(/whatsapp|par|message|send/gi,'').trim(),wp[1]||'Hi'),'ai');return}
-if(l.includes('call')){add(B.callNum(t.replace(/call|lagao|karo|ko/gi,'').trim()),'ai');return}
-if(l.includes('open ')){add(B.openApp(l.replace('open ','').trim()),'ai');return}
-if(l.includes('screen')&&l.includes('padho')){await ask('Screen text: '+B.control('read','')+' ka saar Hindi mein batao',null);return}
-}
-await ask(t,null);
-}
-async function ask(p,img){
-var k=localStorage.getItem('gkey');if(!k){add('Settings mein API Key dalein','ai');return}
-var pts=[{text:'Tum Jeevan ho (20-in-1 Pro Hindi Assistant). Agar app kholna ho to ACTION:OPEN:name likho, warna chhota Hindi jawab do. User: '+p}];
-if(img)pts.push({inline_data:{mime_type:'image/jpeg',data:img}});
-try{
-var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:pts}]})});
-var j=await r.json(),ans=(j.candidates&&j.candidates[0])?j.candidates[0].content.parts[0].text:(j.error?j.error.message:JSON.stringify(j));
-if(B&&ans.startsWith('ACTION:OPEN:'))ans=B.openApp(ans.split(':')[2]);
-add(ans,'ai');if(B)B.speak(ans);
-}catch(e){add('Error: '+e.message,'ai')}
-document.getElementById('st').textContent='Say Hey Jeevan anytime';
-}
-</script>
-<!-- MAYA APPEARANCE & DASHBOARD ADDON -->
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jeevan Genius • Maya AI</title>
 <style>
-  #mayaDash { margin: 12px 14px; padding: 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(99,102,241,0.12)); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); color: inherit; }
-  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .m-greet { font-size: 13px; opacity: 0.8; }
-  .m-title { font-size: 22px; font-weight: 800; margin: 2px 0; }
-  .m-av-box { width: 78px; height: 96px; border-radius: 20px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; }
-  .m-av-emoji { font-size: 44px; animation: mFloat 3s ease-in-out infinite; }
-  .m-av-tag { font-size: 9px; font-weight: 700; background: rgba(0,0,0,0.6); color: #fff; padding: 2px 7px; border-radius: 8px; margin-top: 2px; }
-  @keyframes mFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-  .m-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .m-card { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 10px 8px; text-align: left; cursor: pointer; }
-  .m-clbl { font-size: 10px; opacity: 0.75; font-weight: 600; }
-  .m-cval { font-size: 17px; font-weight: 800; margin: 3px 0 1px; }
-  .m-csub { font-size: 10px; opacity: 0.8; }
-  #mayaSheet { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 99999; display: none; align-items: flex-end; }
-  #mayaSheet.open { display: flex; }
-  .m-drawer { width: 100%; max-height: 80vh; overflow-y: auto; background: #0f172a; color: #f8fafc; border-radius: 26px 26px 0 0; padding: 18px; border-top: 1px solid rgba(255,255,255,0.2); }
-  .m-opt { display: flex; align-items: center; justify-content: space-between; padding: 11px 13px; border-radius: 16px; background: rgba(255,255,255,0.07); margin-bottom: 9px; border: 1.5px solid transparent; cursor: pointer; }
-  .m-opt.sel { border-color: #38bdf8; background: rgba(56,189,248,0.16); }
+  :root {
+    --bg1: #dbeafe; --bg2: #f8fafc; --accent: #3b82f6; --accent2: #6366f1;
+    --card: rgba(255, 255, 255, 0.85); --text: #0f172a; --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 42%, #ffffff 100%);
+    color: var(--text); min-height: 100vh; padding-bottom: 145px; transition: background 0.35s ease;
+  }
+  /* Clean Top Bar */
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 14px; border: 1px solid #fff;
+    background: var(--card); box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer;
+  }
+  .brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
+  .sec-pill {
+    background: var(--card); border: 1px solid #fff; padding: 6px 11px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  }
+  .sec-pill.on { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+  /* Hero Section */
+  .hero { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 14px; gap: 12px; }
+  .greet-sub { font-size: 16px; color: #475569; font-weight: 500; }
+  .greet-main { font-size: 29px; font-weight: 800; line-height: 1.15; margin: 2px 0 6px; }
+  .status-txt { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .av-stage {
+    width: 124px; height: 164px; border-radius: 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.45));
+    border: 1.5px solid #fff; box-shadow: 0 12px 26px rgba(59,130,246,0.14);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; cursor: pointer; flex-shrink: 0;
+  }
+  .av-emoji { font-size: 68px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+  .av-badge {
+    position: absolute; bottom: 8px; background: #0f172a; color: #fff;
+    font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 12px;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+  /* Quick Chips */
+  .chips { display: flex; gap: 8px; padding: 2px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .chip {
+    flex: 1; min-width: 84px; background: var(--card); border: 1px solid #fff;
+    border-radius: 15px; padding: 10px 8px; text-align: center; font-size: 12px;
+    font-weight: 700; color: #1e293b; box-shadow: 0 4px 12px rgba(0,0,0,0.03); cursor: pointer;
+  }
+  .chip:active { transform: scale(0.96); }
+
+  /* 3 Cards */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 0 16px 14px; }
+  .card {
+    background: var(--card); border: 1px solid #fff; border-radius: 20px; padding: 12px 10px;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.04); min-height: 108px;
+    display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  }
+  .c-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .c-val { font-size: 20px; font-weight: 800; margin: 4px 0 1px; }
+  .c-sub { font-size: 11px; color: #475569; font-weight: 500; }
+
+  /* Tools Pill Row */
+  .tools-row { display: flex; gap: 8px; padding: 0 16px 14px; overflow-x: auto; scrollbar-width: none; }
+  .tool-pill {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 7px 12px;
+    font-size: 12px; font-weight: 600; color: #334155; white-space: nowrap; cursor: pointer;
+  }
+
+  /* Chat Area */
+  .chat-box { padding: 0 16px; display: flex; flex-direction: column; gap: 9px; }
+  .bubble {
+    padding: 11px 14px; border-radius: 18px; font-size: 14px; line-height: 1.45;
+    max-width: 86%; word-wrap: break-word; box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+  }
+  .bubble.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.ai { align-self: flex-start; background: #fff; color: var(--text); border: 1px solid #f1f5f9; border-bottom-left-radius: 4px; }
+
+  /* Floating Input */
+  .dock {
+    position: fixed; bottom: 68px; left: 14px; right: 14px; z-index: 20;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
+    border: 1px solid #e2e8f0; border-radius: 26px; padding: 6px 8px 6px 16px;
+    display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+  }
+  .dock input { flex: 1; border: none; background: transparent; outline: none; font-size: 14px; color: var(--text); }
+  .send {
+    width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--accent);
+    color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Bottom Nav */
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 62px; z-index: 20;
+    background: rgba(255,255,255,0.96); border-top: 1px solid #e2e8f0;
+    display: flex; justify-content: space-around; align-items: center;
+  }
+  .n-btn { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--muted); font-weight: 700; cursor: pointer; gap: 2px; }
+  .n-btn.active { color: var(--accent); }
+  .mic {
+    width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 21px; display: flex; align-items: center; justify-content: center;
+    margin-top: -18px; border: 3px solid #fff; box-shadow: 0 8px 18px rgba(59,130,246,0.35); cursor: pointer;
+  }
+  .mic.on { background: #ef4444; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+
+  /* Drawer Modal */
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(5px); z-index: 99; display: none; align-items: flex-end; }
+  .modal.open { display: flex; }
+  .sheet { background: #f8fafc; width: 100%; max-height: 82vh; border-radius: 26px 26px 0 0; padding: 18px; overflow-y: auto; }
+  .av-row {
+    display: flex; align-items: center; justify-content: space-between; background: #fff;
+    padding: 12px 14px; border-radius: 16px; margin-bottom: 9px; border: 2px solid transparent; cursor: pointer;
+  }
+  .av-row.sel { border-color: var(--accent); background: #eff6ff; }
 </style>
+</head>
+<body>
 
-<div id="mayaDash">
-  <div class="m-top">
+  <div class="topbar">
+    <div class="icon-btn" onclick="openSheet('appearance')">☰</div>
+    <div class="brand"><span id="topTitle">Maya</span> <span style="font-size:11px;color:#3b82f6;font-weight:700;">• Jeevan Genius</span></div>
+    <div class="sec-pill" id="secPill" onclick="toggleSecurity()">🛡️ Security OFF</div>
+  </div>
+
+  <div class="hero">
     <div>
-      <div class="m-greet" id="mGreet">Good evening</div>
-      <div class="m-title" id="mName">Maya • Dost</div>
-      <div style="font-size:11px;opacity:0.75;">Tap avatar to change Appearance</div>
+      <div class="greet-sub" id="greetSub">Good evening</div>
+      <div class="greet-main">dost</div>
+      <div class="status-txt" id="statusTxt">Bol rahi hai... • Tap mic or ask</div>
     </div>
-    <div class="m-av-box" onclick="openMayaSheet()">
-      <div class="m-av-emoji" id="mAvEmoji">💃</div>
-      <div class="m-av-tag">Appearance ▾</div>
-    </div>
-  </div>
-  <div class="m-cards">
-    <div class="m-card" onclick="if(window.runCmd) runCmd('aaj ka mausam kya hai')">
-      <div class="m-clbl">☀️ Mausam</div>
-      <div class="m-cval">22°C</div>
-      <div class="m-csub">Tap for live</div>
-    </div>
-    <div class="m-card">
-      <div class="m-clbl">📅 Aaj</div>
-      <div class="m-cval" id="mDay">--</div>
-      <div class="m-csub" id="mMon">---</div>
-    </div>
-    <div class="m-card" onclick="cycleMayaMood()">
-      <div class="m-clbl">💜 Mood</div>
-      <div class="m-cval" id="mMood">Pyaar...</div>
-      <div class="m-csub" id="mMoodSub">Sab badhiya</div>
+    <div class="av-stage" onclick="openSheet('appearance')">
+      <div class="av-emoji" id="avEmoji">💃</div>
+      <div class="av-badge">Appearance ▾</div>
     </div>
   </div>
-</div>
 
-<div id="mayaSheet" onclick="if(event.target===this) closeMayaSheet()">
-  <div class="m-drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <div style="font-size:19px;font-weight:800;">✨ Appearance</div>
-      <button onclick="closeMayaSheet()" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:10px;padding:6px 12px;font-size:15px;">✕</button>
-    </div>
-    <div id="mayaAvList"></div>
+  <div class="chips">
+    <div class="chip" onclick="ask('Gaana bajao YouTube par')">🎵 Gaane</div>
+    <div class="chip" onclick="ask('Mujhe aaj ek naya topic padhao')">📖 Padhai</div>
+    <div class="chip" onclick="runNative('notes')">✍️ Journal</div>
+    <div class="chip" onclick="runNative('briefing')">📋 Briefing</div>
   </div>
-</div>
+
+  <div class="grid3">
+    <div class="card" onclick="ask('Aaj ka mausam kaisa hai')">
+      <div class="c-lbl">☀️ Mausam</div>
+      <div class="c-val">22°C</div>
+      <div class="c-sub">Tap to check</div>
+    </div>
+    <div class="card" onclick="runNative('briefing')">
+      <div class="c-lbl">📅 Aaj</div>
+      <div class="c-val" id="dNum">--</div>
+      <div class="c-sub" id="dSub">---</div>
+    </div>
+    <div class="card" onclick="nextMood()">
+      <div class="c-lbl">💜 Mood</div>
+      <div class="c-val" style="font-size:17px;" id="mTitle">Pyaar...</div>
+      <div class="c-sub" id="mSub">Sab badhiya</div>
+    </div>
+  </div>
+
+  <div class="tools-row">
+    <div class="tool-pill" onclick="runNative('camera')">📷 Vision Mode</div>
+    <div class="tool-pill" onclick="runNative('screen')">📱 Read Screen</div>
+    <div class="tool-pill" onclick="runNative('reels')">🎬 Reels Scroll</div>
+    <div class="tool-pill" onclick="openSheet('settings')">⚙️ Settings</div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="bubble ai">Namaste dost! Main <b>Maya (Jeevan Genius)</b> hoon. Upar avatar par tap karke mera <b>Appearance</b> badlein, ya neeche mic dabakar baat karein.</div>
+  </div>
+
+  <div class="dock">
+    <input type="text" id="msgIn" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendMsg()">
+    <button class="send" onclick="sendMsg()">➤</button>
+  </div>
+
+  <div class="nav">
+    <div class="n-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>HOME</div>
+    <div class="n-btn" onclick="runNative('camera')"><span>📷</span>VISION</div>
+    <div class="mic" id="micBtn" onclick="startMic()">🎙️</div>
+    <div class="n-btn" onclick="runNative('memories')"><span>🧠</span>YAADEIN</div>
+    <div class="n-btn" onclick="openSheet('settings')"><span>⚙️</span>SETTINGS</div>
+  </div>
+
+  <div class="modal" id="modal" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet" id="sheetBody"></div>
+  </div>
 
 <script>
-(function(){
   const AVS = [
-    {id:"maya_red", name:"Maya Red", desc:"Classic Red Outfit • Active", emoji:"💃", bg:"#0b1120", badge:"FREE"},
-    {id:"jarvis", name:"Jarvis", desc:"Tactical AI Suit • Pro Mode", emoji:"🤖", bg:"#061826", badge:"PRO MAX"},
-    {id:"maya_green", name:"Maya Green", desc:"Emerald Casual Style", emoji:"🧝‍♀️", bg:"#071f17", badge:"PRO MAX"},
-    {id:"maya_saree", name:"Maya Saree", desc:"Traditional Indian Look", emoji:"🥻", bg:"#240b1c", badge:"PRO MAX"},
-    {id:"maya_violet", name:"Maya Violet", desc:"Neon Cyber Glow", emoji:"👩‍🎤", bg:"#180b2e", badge:"PRO MAX"},
-    {id:"venom", name:"Venom", desc:"Dark Symbiote Mode", emoji:"🕷️", bg:"#09090b", badge:"PRO MAX"}
+    {id:'maya_red', name:'Maya Red', desc:'Classic Red Outfit • Active', emoji:'💃', bg1:'#dbeafe', accent:'#3b82f6', badge:'FREE'},
+    {id:'jarvis', name:'Jarvis', desc:'Tactical AI Suit • Pro Mode', emoji:'🤖', bg1:'#cffafe', accent:'#0284c7', badge:'PRO MAX'},
+    {id:'maya_green', name:'Maya Green', desc:'Emerald Casual Style', emoji:'🧝‍♀️', bg1:'#dcfce7', accent:'#16a34a', badge:'PRO MAX'},
+    {id:'maya_saree', name:'Maya Saree', desc:'Traditional Indian Look', emoji:'🥻', bg1:'#fce7f3', accent:'#db2777', badge:'PRO MAX'},
+    {id:'maya_violet', name:'Maya Violet', desc:'Neon Cyber Glow', emoji:'👩‍🎤', bg1:'#ede9fe', accent:'#7c3aed', badge:'PRO MAX'},
+    {id:'venom', name:'Venom', desc:'Dark Symbiote Mode', emoji:'🕷️', bg1:'#e2e8f0', accent:'#0f172a', badge:'PRO MAX'}
   ];
-  const MOODS = [{t:"Pyaar...",s:"Sab badhiya"},{t:"Khush 😊",s:"Full energy"},{t:"Focus 🎯",s:"Kaam chalu"},{t:"Chill 😎",s:"Relax mode"}];
-  let mi = 0;
-  window.openMayaSheet = () => document.getElementById("mayaSheet").classList.add("open");
-  window.closeMayaSheet = () => document.getElementById("mayaSheet").classList.remove("open");
-  window.cycleMayaMood = () => { mi=(mi+1)%MOODS.length; document.getElementById("mMood").innerText=MOODS[mi].t; document.getElementById("mMoodSub").innerText=MOODS[mi].s; };
-  window.pickMayaAv = (id) => {
-    const a = AVS.find(x=>x.id===id) || AVS[0];
-    localStorage.setItem("jeevan_maya_av", id);
-    document.getElementById("mAvEmoji").innerText = a.emoji;
-    document.getElementById("mName").innerText = a.name + " • Dost";
-    document.body.style.backgroundColor = a.bg;
-    document.getElementById("mayaAvList").innerHTML = AVS.map(x => `
-      <div class="m-opt ${x.id===id?"sel":""}" onclick="pickMayaAv('${x.id}')">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="font-size:28px;">${x.emoji}</div>
-          <div><div style="font-weight:700;font-size:15px;">${x.name}</div><div style="font-size:11px;opacity:0.7;">${x.desc}</div></div>
-        </div>
-        <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(56,189,248,0.25);color:#7dd3fc;">${x.badge}</span>
-      </div>`).join("");
-    closeMayaSheet();
-  };
-  const d = new Date(), h = d.getHours();
-  document.getElementById("mGreet").innerText = h<12?"Good morning":(h<17?"Good afternoon":"Good evening");
-  document.getElementById("mDay").innerText = d.getDate();
-  document.getElementById("mMon").innerText = d.toLocaleDateString("en-US",{weekday:"short",month:"short"});
-  pickMayaAv(localStorage.getItem("jeevan_maya_av") || "maya_red");
-})();
-</script>
+  const MOODS = [{t:'Pyaar...',s:'Sab badhiya'},{t:'Khush 😊',s:'Full energy'},{t:'Focus 🎯',s:'Kaam chalu'},{t:'Chill 😎',s:'Relax mode'}];
+  let mIdx = 0, secOn = false;
 
-</body></html>
+  function addBubble(txt, who='ai') {
+    const box = document.getElementById('chatBox');
+    const d = document.createElement('div');
+    d.className = 'bubble ' + who;
+    d.innerHTML = String(txt).replace(/\n/g, '<br>');
+    box.appendChild(d);
+    d.scrollIntoView({behavior:'smooth', block:'end'});
+    if (who === 'ai' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(txt).replace(/<[^>]*>/g,''));
+      u.lang = 'hi-IN';
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function ask(q) {
+    addBubble(q, 'user');
+    document.getElementById('statusTxt').innerText = 'Soch rahi hai...';
+    if (window.JeevanBridge && window.JeevanBridge.processCommand) {
+      window.JeevanBridge.processCommand(q);
+    } else if (window.Android && window.Android.sendCommand) {
+      window.Android.sendCommand(q);
+    } else {
+      setTimeout(() => {
+        document.getElementById('statusTxt').innerText = 'Bol rahi hai...';
+        addBubble('Aapka command mil gaya: "' + q + '". Settings mein apni Gemini API Key check karein agar online jawab chahiye.', 'ai');
+      }, 400);
+    }
+  }
+
+  window.onJeevanResponse = function(res) {
+    document.getElementById('statusTxt').innerText = 'Bol rahi hai...';
+    addBubble(res, 'ai');
+  };
+
+  function sendMsg() {
+    const inp = document.getElementById('msgIn');
+    const v = inp.value.trim();
+    if (!v) return;
+    inp.value = '';
+    ask(v);
+  }
+
+  function runNative(cmd) {
+    const map = {
+      camera: 'Open camera and tell me what you see',
+      screen: 'Read my current screen',
+      notes: 'Open smart notes',
+      briefing: 'Give me morning briefing',
+      memories: 'Show saved memories',
+      reels: 'Start reels auto scroll'
+    };
+    ask(map[cmd] || cmd);
+  }
+
+  function toggleSecurity() {
+    secOn = !secOn;
+    const p = document.getElementById('secPill');
+    p.innerText = secOn ? '🛡️ Security ON' : '🛡️ Security OFF';
+    p.classList.toggle('on', secOn);
+    addBubble(secOn ? '🛡️ Intruder Security Mode ON kar diya gaya hai.' : '🛡️ Security Mode OFF kar diya gaya hai.', 'ai');
+  }
+
+  function nextMood() {
+    mIdx = (mIdx + 1) % MOODS.length;
+    document.getElementById('mTitle').innerText = MOODS[mIdx].t;
+    document.getElementById('mSub').innerText = MOODS[mIdx].s;
+  }
+
+  function startMic() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { ask('Voice command'); return; }
+    const r = new SR();
+    r.lang = 'hi-IN';
+    const b = document.getElementById('micBtn');
+    b.classList.add('on');
+    document.getElementById('statusTxt').innerText = 'Sun rahi hai...';
+    r.onresult = (e) => ask(e.results[0][0].transcript);
+    r.onend = () => { b.classList.remove('on'); document.getElementById('statusTxt').innerText = 'Bol rahi hai...'; };
+    r.start();
+  }
+
+  function setAv(id) {
+    const a = AVS.find(x => x.id === id) || AVS[0];
+    localStorage.setItem('maya_clean_av', id);
+    document.documentElement.style.setProperty('--bg1', a.bg1);
+    document.documentElement.style.setProperty('--accent', a.accent);
+    document.getElementById('avEmoji').innerText = a.emoji;
+    document.getElementById('topTitle').innerText = a.name.split(' ')[0];
+    closeSheet();
+  }
+
+  function openSheet(type) {
+    const body = document.getElementById('sheetBody');
+    const cur = localStorage.getItem('maya_clean_av') || 'maya_red';
+    if (type === 'appearance') {
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:19px;font-weight:800;">✨ Appearance</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>` + AVS.map(a => `
+        <div class="av-row ${a.id===cur?'sel':''}" onclick="setAv('${a.id}')">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="font-size:30px;width:44px;height:44px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;">${a.emoji}</div>
+            <div><div style="font-weight:700;font-size:15px;">${a.name}</div><div style="font-size:12px;color:#64748b;">${a.desc}</div></div>
+          </div>
+          <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:#dbeafe;color:#1d4ed8;">${a.badge}</span>
+        </div>`).join('');
+    } else {
+      const k = localStorage.getItem('gemini_key') || '';
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:19px;font-weight:800;">⚙️ Jeevan Genius Settings</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>
+      <div style="background:#fff;padding:14px;border-radius:16px;margin-bottom:10px;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🔑 Gemini API Key</div>
+        <input id="gKey" value="${k}" placeholder="AIzaSy..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px;">
+        <button onclick="localStorage.setItem('gemini_key',document.getElementById('gKey').value);alert('Saved!');closeSheet();" style="background:var(--accent);color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;">Save Key</button>
+      </div>`;
+    }
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeSheet() { document.getElementById('modal').classList.remove('open'); }
+
+  (function(){
+    const d = new Date(), h = d.getHours();
+    document.getElementById('greetSub').innerText = h<12?'Good morning':(h<17?'Good afternoon':'Good evening');
+    document.getElementById('dNum').innerText = d.getDate();
+    document.getElementById('dSub').innerText = d.toLocaleDateString('en-US',{weekday:'short',month:'short'});
+    setAv(localStorage.getItem('maya_clean_av') || 'maya_red');
+  })();
+</script>
+</body>
+</html>
