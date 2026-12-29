@@ -3,78 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Jeevan Genius • Maya AI</title>
+<title>Jeevan Genius • Maya Edition</title>
 <style>
   :root {
     --bg1: #dbeafe; --bg2: #f8fafc; --accent: #3b82f6; --accent2: #6366f1;
-    --card: rgba(255, 255, 255, 0.85); --text: #0f172a; --muted: #64748b;
+    --card: rgba(255, 255, 255, 0.88); --text: #0f172a; --muted: #64748b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
   body {
     background: linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 42%, #ffffff 100%);
     color: var(--text); min-height: 100vh; padding-bottom: 145px; transition: background 0.35s ease;
   }
-  /* Clean Top Bar */
   .topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 6px; }
   .icon-btn {
     width: 40px; height: 40px; border-radius: 14px; border: 1px solid #fff;
     background: var(--card); box-shadow: 0 4px 12px rgba(15,23,42,0.05);
     display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer;
   }
-  .brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
+  .brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
   .sec-pill {
     background: var(--card); border: 1px solid #fff; padding: 6px 11px; border-radius: 20px;
     font-size: 11px; font-weight: 700; color: #475569; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
   }
   .sec-pill.on { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
 
-  /* Hero Section */
-  .hero { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 14px; gap: 12px; }
-  .greet-sub { font-size: 16px; color: #475569; font-weight: 500; }
-  .greet-main { font-size: 29px; font-weight: 800; line-height: 1.15; margin: 2px 0 6px; }
+  .hero { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px 12px; gap: 12px; }
+  .greet-sub { font-size: 15px; color: #475569; font-weight: 500; }
+  .greet-main { font-size: 28px; font-weight: 800; line-height: 1.15; margin: 2px 0 5px; }
   .status-txt { font-size: 12px; color: var(--muted); font-weight: 500; }
   .av-stage {
-    width: 124px; height: 164px; border-radius: 26px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.45));
-    border: 1.5px solid #fff; box-shadow: 0 12px 26px rgba(59,130,246,0.14);
+    width: 118px; height: 154px; border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.45));
+    border: 1.5px solid #fff; box-shadow: 0 12px 24px rgba(59,130,246,0.14);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative; cursor: pointer; flex-shrink: 0;
   }
-  .av-emoji { font-size: 68px; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12)); }
+  .av-emoji { font-size: 64px; animation: float 3s ease-in-out infinite; }
   .av-badge {
     position: absolute; bottom: 8px; background: #0f172a; color: #fff;
     font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 12px;
   }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
 
-  /* Quick Chips */
-  .chips { display: flex; gap: 8px; padding: 2px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .chips { display: flex; gap: 8px; padding: 2px 16px 10px; overflow-x: auto; scrollbar-width: none; }
   .chip {
-    flex: 1; min-width: 84px; background: var(--card); border: 1px solid #fff;
-    border-radius: 15px; padding: 10px 8px; text-align: center; font-size: 12px;
+    flex: 1; min-width: 82px; background: var(--card); border: 1px solid #fff;
+    border-radius: 14px; padding: 9px 8px; text-align: center; font-size: 12px;
     font-weight: 700; color: #1e293b; box-shadow: 0 4px 12px rgba(0,0,0,0.03); cursor: pointer;
   }
-  .chip:active { transform: scale(0.96); }
 
-  /* 3 Cards */
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 0 16px 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px 12px; }
   .card {
-    background: var(--card); border: 1px solid #fff; border-radius: 20px; padding: 12px 10px;
-    box-shadow: 0 6px 16px rgba(15,23,42,0.04); min-height: 108px;
+    background: var(--card); border: 1px solid #fff; border-radius: 18px; padding: 11px 9px;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.04); min-height: 98px;
     display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
   }
   .c-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
-  .c-val { font-size: 20px; font-weight: 800; margin: 4px 0 1px; }
-  .c-sub { font-size: 11px; color: #475569; font-weight: 500; }
+  .c-val { font-size: 19px; font-weight: 800; margin: 3px 0 1px; }
+  .c-sub { font-size: 10px; color: #475569; font-weight: 500; }
 
-  /* Tools Pill Row */
-  .tools-row { display: flex; gap: 8px; padding: 0 16px 14px; overflow-x: auto; scrollbar-width: none; }
-  .tool-pill {
-    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 7px 12px;
-    font-size: 12px; font-weight: 600; color: #334155; white-space: nowrap; cursor: pointer;
+  /* Jeevan Genius Feature Bar */
+  .jg-bar { display: flex; gap: 7px; padding: 0 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .jg-pill {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 7px 11px;
+    font-size: 11px; font-weight: 700; color: #1e293b; white-space: nowrap; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
   }
 
-  /* Chat Area */
   .chat-box { padding: 0 16px; display: flex; flex-direction: column; gap: 9px; }
   .bubble {
     padding: 11px 14px; border-radius: 18px; font-size: 14px; line-height: 1.45;
@@ -83,10 +78,9 @@
   .bubble.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
   .bubble.ai { align-self: flex-start; background: #fff; color: var(--text); border: 1px solid #f1f5f9; border-bottom-left-radius: 4px; }
 
-  /* Floating Input */
   .dock {
-    position: fixed; bottom: 68px; left: 14px; right: 14px; z-index: 20;
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
+    position: fixed; bottom: 66px; left: 14px; right: 14px; z-index: 20;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(14px);
     border: 1px solid #e2e8f0; border-radius: 26px; padding: 6px 8px 6px 16px;
     display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(15,23,42,0.08);
   }
@@ -96,29 +90,32 @@
     color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
 
-  /* Bottom Nav */
   .nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 62px; z-index: 20;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 60px; z-index: 20;
     background: rgba(255,255,255,0.96); border-top: 1px solid #e2e8f0;
     display: flex; justify-content: space-around; align-items: center;
   }
-  .n-btn { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--muted); font-weight: 700; cursor: pointer; gap: 2px; }
+  .n-btn { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--muted); font-weight: 700; cursor: pointer; gap: 2px; }
   .n-btn.active { color: var(--accent); }
   .mic {
-    width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff; font-size: 21px; display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center;
     margin-top: -18px; border: 3px solid #fff; box-shadow: 0 8px 18px rgba(59,130,246,0.35); cursor: pointer;
   }
   .mic.on { background: #ef4444; animation: pulse 1s infinite; }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
 
-  /* Drawer Modal */
-  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(5px); z-index: 99; display: none; align-items: flex-end; }
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.48); backdrop-filter: blur(5px); z-index: 99; display: none; align-items: flex-end; }
   .modal.open { display: flex; }
-  .sheet { background: #f8fafc; width: 100%; max-height: 82vh; border-radius: 26px 26px 0 0; padding: 18px; overflow-y: auto; }
+  .sheet { background: #f8fafc; width: 100%; max-height: 86vh; border-radius: 26px 26px 0 0; padding: 18px; overflow-y: auto; }
+  .set-card { background: #fff; padding: 13px 14px; border-radius: 16px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+  .set-lbl { font-size: 11px; font-weight: 800; color: #3b82f6; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .set-inp { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; margin-bottom: 7px; }
+  .set-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 13px; font-weight: 600; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .av-row {
     display: flex; align-items: center; justify-content: space-between; background: #fff;
-    padding: 12px 14px; border-radius: 16px; margin-bottom: 9px; border: 2px solid transparent; cursor: pointer;
+    padding: 11px 13px; border-radius: 16px; margin-bottom: 8px; border: 2px solid transparent; cursor: pointer;
   }
   .av-row.sel { border-color: var(--accent); background: #eff6ff; }
 </style>
@@ -133,8 +130,8 @@
 
   <div class="hero">
     <div>
-      <div class="greet-sub" id="greetSub">Good evening</div>
-      <div class="greet-main">dost</div>
+      <div class="greet-sub" id="greetSub">Good morning</div>
+      <div class="greet-main" id="userGreetName">dost</div>
       <div class="status-txt" id="statusTxt">Bol rahi hai... • Tap mic or ask</div>
     </div>
     <div class="av-stage" onclick="openSheet('appearance')">
@@ -144,10 +141,10 @@
   </div>
 
   <div class="chips">
-    <div class="chip" onclick="ask('Gaana bajao YouTube par')">🎵 Gaane</div>
-    <div class="chip" onclick="ask('Mujhe aaj ek naya topic padhao')">📖 Padhai</div>
-    <div class="chip" onclick="runNative('notes')">✍️ Journal</div>
-    <div class="chip" onclick="runNative('briefing')">📋 Briefing</div>
+    <div class="chip" onclick="ask('YouTube par trending Hindi gaane bajao')">🎵 Gaane</div>
+    <div class="chip" onclick="ask('Mujhe aaj ek naya topic padhao Hinglish mein')">📖 Padhai</div>
+    <div class="chip" onclick="openSheet('write')">✍️ Write</div>
+    <div class="chip" onclick="ask('Aaj ki morning briefing do')">📋 Briefing</div>
   </div>
 
   <div class="grid3">
@@ -156,27 +153,29 @@
       <div class="c-val">22°C</div>
       <div class="c-sub">Tap to check</div>
     </div>
-    <div class="card" onclick="runNative('briefing')">
+    <div class="card" onclick="ask('Aaj ki date aur din batao')">
       <div class="c-lbl">📅 Aaj</div>
       <div class="c-val" id="dNum">--</div>
       <div class="c-sub" id="dSub">---</div>
     </div>
     <div class="card" onclick="nextMood()">
       <div class="c-lbl">💜 Mood</div>
-      <div class="c-val" style="font-size:17px;" id="mTitle">Pyaar...</div>
+      <div class="c-val" style="font-size:16px;" id="mTitle">Pyaar...</div>
       <div class="c-sub" id="mSub">Sab badhiya</div>
     </div>
   </div>
 
-  <div class="tools-row">
-    <div class="tool-pill" onclick="runNative('camera')">📷 Vision Mode</div>
-    <div class="tool-pill" onclick="runNative('screen')">📱 Read Screen</div>
-    <div class="tool-pill" onclick="runNative('reels')">🎬 Reels Scroll</div>
-    <div class="tool-pill" onclick="openSheet('settings')">⚙️ Settings</div>
+  <!-- Jeevan Genius Core Tools -->
+  <div class="jg-bar">
+    <div class="jg-pill" onclick="runNative('camera')">📷 Vision Mode</div>
+    <div class="jg-pill" onclick="openSheet('intruder')">🚨 Intruder Alerts</div>
+    <div class="jg-pill" onclick="runNative('screen')">📱 Read Screen</div>
+    <div class="jg-pill" onclick="openSheet('unlock')">🔓 PIN / Snap Unlock</div>
+    <div class="jg-pill" onclick="openSheet('relay')">📞 Call Voice Relay</div>
   </div>
 
   <div class="chat-box" id="chatBox">
-    <div class="bubble ai">Namaste dost! Main <b>Maya (Jeevan Genius)</b> hoon. Upar avatar par tap karke mera <b>Appearance</b> badlein, ya neeche mic dabakar baat karein.</div>
+    <div class="bubble ai">Namaste <b id="chatUserLbl">dost</b>! Main <b>Maya (Jeevan Genius)</b> hoon. Neeche <b>Settings</b> mein apna Profile, Gemini API Key, Security Mode, PIN Unlock aur Call Voice Relay set kar sakte hain.</div>
   </div>
 
   <div class="dock">
@@ -188,7 +187,7 @@
     <div class="n-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>HOME</div>
     <div class="n-btn" onclick="runNative('camera')"><span>📷</span>VISION</div>
     <div class="mic" id="micBtn" onclick="startMic()">🎙️</div>
-    <div class="n-btn" onclick="runNative('memories')"><span>🧠</span>YAADEIN</div>
+    <div class="n-btn" onclick="openSheet('history')"><span>🕒</span>HISTORY</div>
     <div class="n-btn" onclick="openSheet('settings')"><span>⚙️</span>SETTINGS</div>
   </div>
 
@@ -206,7 +205,34 @@
     {id:'venom', name:'Venom', desc:'Dark Symbiote Mode', emoji:'🕷️', bg1:'#e2e8f0', accent:'#0f172a', badge:'PRO MAX'}
   ];
   const MOODS = [{t:'Pyaar...',s:'Sab badhiya'},{t:'Khush 😊',s:'Full energy'},{t:'Focus 🎯',s:'Kaam chalu'},{t:'Chill 😎',s:'Relax mode'}];
-  let mIdx = 0, secOn = false;
+  let mIdx = 0;
+
+  function getCfg() {
+    return JSON.parse(localStorage.getItem('jg_config') || '{"name":"dost","family":"","key":"","sec":false,"intruder":true,"charge":true,"pin":"","snap":false,"relay":false,"av":"maya_red"}');
+  }
+  function saveCfg(c) {
+    localStorage.setItem('jg_config', JSON.stringify(c));
+    applyCfg();
+  }
+  function applyCfg() {
+    const c = getCfg();
+    document.getElementById('userGreetName').innerText = c.name || 'dost';
+    document.getElementById('chatUserLbl').innerText = c.name || 'dost';
+    const p = document.getElementById('secPill');
+    p.innerText = c.sec ? '🛡️ Security ON' : '🛡️ Security OFF';
+    p.classList.toggle('on', !!c.sec);
+    const a = AVS.find(x => x.id === c.av) || AVS[0];
+    document.documentElement.style.setProperty('--bg1', a.bg1);
+    document.documentElement.style.setProperty('--accent', a.accent);
+    document.getElementById('avEmoji').innerText = a.emoji;
+    document.getElementById('topTitle').innerText = a.name.split(' ')[0];
+  }
+
+  function addHistory(q, ans) {
+    const h = JSON.parse(localStorage.getItem('jg_history') || '[]');
+    h.unshift({ q, ans, time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
+    localStorage.setItem('jg_history', JSON.stringify(h.slice(0, 40)));
+  }
 
   function addBubble(txt, who='ai') {
     const box = document.getElementById('chatBox');
@@ -223,19 +249,42 @@
     }
   }
 
-  function ask(q) {
+  async function ask(q) {
     addBubble(q, 'user');
     document.getElementById('statusTxt').innerText = 'Soch rahi hai...';
+    const c = getCfg();
+
+    // Try Android native bridge first for phone actions
     if (window.JeevanBridge && window.JeevanBridge.processCommand) {
       window.JeevanBridge.processCommand(q);
     } else if (window.Android && window.Android.sendCommand) {
       window.Android.sendCommand(q);
-    } else {
-      setTimeout(() => {
-        document.getElementById('statusTxt').innerText = 'Bol rahi hai...';
-        addBubble('Aapka command mil gaya: "' + q + '". Settings mein apni Gemini API Key check karein agar online jawab chahiye.', 'ai');
-      }, 400);
     }
+
+    // Direct Gemini API response if key is saved
+    if (c.key && c.key.startsWith('AIza')) {
+      try {
+        const sys = `You are Maya (Jeevan Genius), a helpful Hindi/Hinglish personal AI assistant for ${c.name || 'dost'}. Family info: ${c.family || 'none'}. Reply concisely in friendly Hinglish.`;
+        const res = await fetch(`https://googleapis.com{encodeURIComponent(c.key)}`, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ contents: [{ parts: [{ text: sys + "\nUser: " + q }] }] })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Jawab nahi mil saka, API Key check karein.';
+        document.getElementById('statusTxt').innerText = 'Bol rahi hai...';
+        addBubble(reply, 'ai');
+        addHistory(q, reply);
+        return;
+      } catch (e) {}
+    }
+
+    setTimeout(() => {
+      document.getElementById('statusTxt').innerText = 'Bol rahi hai...';
+      const fallback = 'Settings mein apni Gemini API Key save karein taaki main aapke har sawal ka smart jawab de sakun!';
+      addBubble(fallback, 'ai');
+      addHistory(q, fallback);
+    }, 350);
   }
 
   window.onJeevanResponse = function(res) {
@@ -253,22 +302,17 @@
 
   function runNative(cmd) {
     const map = {
-      camera: 'Open camera and tell me what you see',
-      screen: 'Read my current screen',
-      notes: 'Open smart notes',
-      briefing: 'Give me morning briefing',
-      memories: 'Show saved memories',
-      reels: 'Start reels auto scroll'
+      camera: 'Open camera vision mode and describe what you see',
+      screen: 'Read my current phone screen'
     };
     ask(map[cmd] || cmd);
   }
 
   function toggleSecurity() {
-    secOn = !secOn;
-    const p = document.getElementById('secPill');
-    p.innerText = secOn ? '🛡️ Security ON' : '🛡️ Security OFF';
-    p.classList.toggle('on', secOn);
-    addBubble(secOn ? '🛡️ Intruder Security Mode ON kar diya gaya hai.' : '🛡️ Security Mode OFF kar diya gaya hai.', 'ai');
+    const c = getCfg();
+    c.sec = !c.sec;
+    saveCfg(c);
+    addBubble(c.sec ? '🛡️ JARVIS Intruder Security Mode ON kar diya gaya hai.' : '🛡️ Security Mode OFF kar diya gaya hai.', 'ai');
   }
 
   function nextMood() {
@@ -291,44 +335,101 @@
   }
 
   function setAv(id) {
-    const a = AVS.find(x => x.id === id) || AVS[0];
-    localStorage.setItem('maya_clean_av', id);
-    document.documentElement.style.setProperty('--bg1', a.bg1);
-    document.documentElement.style.setProperty('--accent', a.accent);
-    document.getElementById('avEmoji').innerText = a.emoji;
-    document.getElementById('topTitle').innerText = a.name.split(' ')[0];
+    const c = getCfg();
+    c.av = id;
+    saveCfg(c);
     closeSheet();
   }
 
   function openSheet(type) {
     const body = document.getElementById('sheetBody');
-    const cur = localStorage.getItem('maya_clean_av') || 'maya_red';
+    const c = getCfg();
+
     if (type === 'appearance') {
       body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div style="font-size:19px;font-weight:800;">✨ Appearance</div>
         <button class="icon-btn" onclick="closeSheet()">✕</button>
       </div>` + AVS.map(a => `
-        <div class="av-row ${a.id===cur?'sel':''}" onclick="setAv('${a.id}')">
+        <div class="av-row ${a.id===c.av?'sel':''}" onclick="setAv('${a.id}')">
           <div style="display:flex;align-items:center;gap:12px;">
             <div style="font-size:30px;width:44px;height:44px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;">${a.emoji}</div>
             <div><div style="font-weight:700;font-size:15px;">${a.name}</div><div style="font-size:12px;color:#64748b;">${a.desc}</div></div>
           </div>
           <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:#dbeafe;color:#1d4ed8;">${a.badge}</span>
         </div>`).join('');
-    } else {
-      const k = localStorage.getItem('gemini_key') || '';
-      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+    }
+    else if (type === 'settings' || type === 'unlock' || type === 'relay') {
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div style="font-size:19px;font-weight:800;">⚙️ Jeevan Genius Settings</div>
         <button class="icon-btn" onclick="closeSheet()">✕</button>
       </div>
-      <div style="background:#fff;padding:14px;border-radius:16px;margin-bottom:10px;">
-        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">🔑 Gemini API Key</div>
-        <input id="gKey" value="${k}" placeholder="AIzaSy..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:8px;">
-        <button onclick="localStorage.setItem('gemini_key',document.getElementById('gKey').value);alert('Saved!');closeSheet();" style="background:var(--accent);color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;">Save Key</button>
+      <div class="set-card">
+        <div class="set-lbl">👤 My Profile & Family Profile</div>
+        <input id="sName" class="set-inp" value="${c.name}" placeholder="Aapka Naam (e.g. Boss / Dost)">
+        <input id="sFam" class="set-inp" value="${c.family}" placeholder="Family Members (e.g. Papa, Mummy, Bhai)">
+      </div>
+      <div class="set-card">
+        <div class="set-lbl">🔑 Gemini API Key</div>
+        <input id="sKey" class="set-inp" value="${c.key}" placeholder="AIzaSy...">
+      </div>
+      <div class="set-card">
+        <div class="set-lbl">🛡️ JARVIS Security & Power Core</div>
+        <div class="set-row"><span>Intruder Photo Capture</span><input type="checkbox" id="sInt" ${c.intruder?'checked':''}></div>
+        <div class="set-row"><span>Power Core Charging Alerts</span><input type="checkbox" id="sChg" ${c.charge?'checked':''}></div>
+      </div>
+      <div class="set-card">
+        <div class="set-lbl">🔓 Device Unlock (PIN + Snap Fingers)</div>
+        <input id="sPin" class="set-inp" type="password" value="${c.pin}" placeholder="Set 4-Digit Unlock PIN">
+        <div class="set-row"><span>Snap Fingers to Unlock</span><input type="checkbox" id="sSnap" ${c.snap?'checked':''}></div>
+      </div>
+      <div class="set-card">
+        <div class="set-lbl">📞 Call Voice Relay</div>
+        <div class="set-row"><span>Auto Voice Relay on Incoming Call</span><input type="checkbox" id="sRel" ${c.relay?'checked':''}></div>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:12px;" onclick="saveAllSettings()">💾 Save All Jeevan Genius Settings</button>`;
+    }
+    else if (type === 'history') {
+      const h = JSON.parse(localStorage.getItem('jg_history') || '[]');
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="font-size:19px;font-weight:800;">🕒 Chat & Command History</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>` + (h.length ? h.map(x => `<div class="set-card"><div style="font-size:11px;color:#64748b;">${x.time} • You: <b>${x.q}</b></div><div style="font-size:13px;margin-top:4px;">${x.ans}</div></div>`).join('') : '<div class="set-card">Abhi koi history nahi hai.</div>');
+    }
+    else if (type === 'intruder') {
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="font-size:19px;font-weight:800;">🚨 JARVIS Intruder Alerts</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>
+      <div class="set-card">Security Mode: <b>${c.sec?'ACTIVE (Monitoring)':'OFF'}</b><br><span style="font-size:12px;color:#64748b;">Galat PIN ya unauthorized unlock par intruder photo alert capture hoga.</span></div>`;
+    }
+    else if (type === 'write') {
+      body.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="font-size:19px;font-weight:800;">✍️ AI Write Mode</div>
+        <button class="icon-btn" onclick="closeSheet()">✕</button>
+      </div>
+      <div class="set-card">
+        <textarea id="wTopic" rows="3" class="set-inp" placeholder="Kya likhwana hai? (e.g. Leave application, Shayari, Email)"></textarea>
+        <button class="btn-primary" onclick="const t=document.getElementById('wTopic').value;closeSheet();if(t)ask('Write this cleanly: '+t)">Generate Text</button>
       </div>`;
     }
     document.getElementById('modal').classList.add('open');
   }
+
+  function saveAllSettings() {
+    const c = getCfg();
+    c.name = document.getElementById('sName').value.trim() || 'dost';
+    c.family = document.getElementById('sFam').value.trim();
+    c.key = document.getElementById('sKey').value.trim();
+    c.intruder = document.getElementById('sInt').checked;
+    c.charge = document.getElementById('sChg').checked;
+    c.pin = document.getElementById('sPin').value.trim();
+    c.snap = document.getElementById('sSnap').checked;
+    c.relay = document.getElementById('sRel').checked;
+    saveCfg(c);
+    closeSheet();
+    addBubble('✅ Saari Jeevan Genius Settings (Profile, Gemini API Key, Security, PIN/Snap Unlock, Call Voice Relay) save ho gayi hain!', 'ai');
+  }
+
   function closeSheet() { document.getElementById('modal').classList.remove('open'); }
 
   (function(){
@@ -336,7 +437,7 @@
     document.getElementById('greetSub').innerText = h<12?'Good morning':(h<17?'Good afternoon':'Good evening');
     document.getElementById('dNum').innerText = d.getDate();
     document.getElementById('dSub').innerText = d.toLocaleDateString('en-US',{weekday:'short',month:'short'});
-    setAv(localStorage.getItem('maya_clean_av') || 'maya_red');
+    applyCfg();
   })();
 </script>
 </body>
