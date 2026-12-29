@@ -1,0 +1,188 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}body{background:#090919;color:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #4c1d95}
+.btn{background:#1e1b4b;border:1px solid #7c3aed;color:#fff;padding:7px 11px;border-radius:10px}
+.orb{width:90px;height:90px;border-radius:50%;background:radial-gradient(#38bdf8,#8b5cf6,#3b0764);box-shadow:0 0 30px #8b5cf6;display:flex;align-items:center;justify-content:center;font-weight:bold;margin:14px auto 6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 12px}.chip{white-space:nowrap;font-size:12px;padding:6px 11px;border-radius:99px;background:#17153b;border:1px solid #7c3aed;color:#fff}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.msg{max-width:85%;padding:9px 13px;border-radius:12px;font-size:14px}
+.user{align-self:flex-end;background:#5b21b6}.ai{align-self:flex-start;background:#17153b;border:1px solid #4c1d95}
+.bar{display:flex;gap:6px;padding:10px;background:#050510}input,select{background:#17153b;border:1px solid #7c3aed;color:#fff;padding:9px;border-radius:9px;width:100%}
+.send{background:#7c3aed;border:none;color:#fff;padding:0 15px;border-radius:9px;font-weight:bold}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.card{width:100%;max-width:380px;background:#111029;border:1px solid #8b5cf6;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+</style></head><body>
+<header><button class="btn" onclick="om('menu')">☰</button><b style="color:#c084fc">JEEVAN V10 (20-IN-1)</b><button class="btn" onclick="om('set')">⚙️</button></header>
+<div class="orb" onclick="sv()">JEEVAN</div><div id="st" style="text-align:center;color:#38bdf8;font-size:12px;margin-bottom:6px">Say Hey Jeevan anytime</div>
+<div class="chips"><button class="chip" onclick="rc('good morning jeevan')">☀️ Briefing</button><button class="chip" onclick="rc('home screen par jao')">🏠 Home</button><button class="chip" onclick="rc('screen padho')">👁️ Read Screen</button><button class="chip" onclick="document.getElementById('cf').click()">📷 Camera</button><button class="chip" onclick="rc('auto scroll on')">🎞️ Reels</button><button class="chip" onclick="rc('last message padho')">📩 Msg</button><button class="chip" onclick="rc('clipboard padho')">📋 Clip</button><button class="chip" onclick="rc('system health batao')">🔋 Health</button><button class="chip" onclick="om('note')">📒 Notes</button><button class="chip" onclick="rc('torch on karo')">🔦 Torch</button></div>
+<div id="chat" class="chat"><div class="msg ai">नमस्ते बॉस! सभी 20 प्रो-लेवल फीचर्स तैयार हैं।</div></div>
+<div class="bar"><button class="btn" onclick="document.getElementById('cf').click()">📷</button><input id="inp" placeholder="आदेश दें..." onkeydown="if(event.key==='Enter')stx()"><button class="send" onclick="stx()">Send</button></div>
+<div id="menu" class="mod" onclick="if(event.target===this)cm('menu')"><div class="card"><h3>20 Pro Features</h3><button class="btn" onclick="cm('menu');rc('good morning jeevan')">☀️ Morning Briefing</button><button class="btn" onclick="cm('menu');om('mem')">🧠 Memories</button><button class="btn" onclick="cm('menu');om('note')">📒 Smart Notes</button><button class="btn" onclick="cm('menu');om('auto')">🚗 Driving Auto-Reply</button><button class="btn" onclick="cm('menu');rc('auto scroll on')">🎞️ Start Reels Scroll</button><button class="btn" onclick="cm('menu');rc('auto scroll off')">⏹️ Stop Reels Scroll</button><button class="btn" onclick="cm('menu');rc('clipboard padho')">📋 Read Clipboard</button><button class="btn" onclick="cm('menu');om('set')">⚙️ Settings & SOS</button></div></div>
+<div id="set" class="mod"><div class="card"><h3>Settings & SOS</h3><input id="ki" type="password" placeholder="Gemini API Key (AIzaSy...)"><input id="si" placeholder="Emergency SOS Number"><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('set')">Close</button><button class="send" style="padding:8px 14px" onclick="ss()">Save</button></div></div></div>
+<div id="auto" class="mod"><div class="card"><h3>WhatsApp Auto-Reply</h3><input id="ri" placeholder="Auto-reply message"><div style="display:flex;gap:8px"><button class="send" style="padding:9px;flex:1" onclick="ta(true)">ON</button><button class="btn" style="padding:9px;flex:1" onclick="ta(false)">OFF</button></div><button class="btn" onclick="cm('auto')">Close</button></div></div>
+<div id="mem" class="mod"><div class="card"><h3>Memories</h3><div id="ml" style="font-size:13px"></div><input id="mi" placeholder="याद रखवाएं..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('mem')">Close</button><button class="send" style="padding:8px 14px" onclick="am()">Add</button></div></div></div>
+<div id="note" class="mod"><div class="card"><h3>Smart Notes</h3><div id="nl" style="font-size:13px"></div><input id="ni" placeholder="नया नोट..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="cm('note')">Close</button><button class="send" style="padding:8px 14px" onclick="an()">Save</button></div></div></div>
+<input id="cf" type="file" accept="image/*" capture="environment" style="display:none" onchange="hc(this)"><script>
+var stmr=null,B=window.AndroidBridge;
+function add(t,c){var b=document.getElementById('chat'),d=document.createElement('div');d.className='msg '+c;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}
+function om(i){if(i==='set'){document.getElementById('ki').value=localStorage.getItem('gkey')||'';document.getElementById('si').value=localStorage.getItem('sos')||''}if(i==='mem')rm();if(i==='note')rn();document.getElementById(i).style.display='flex'}
+function cm(i){document.getElementById(i).style.display='none'}
+function ss(){localStorage.setItem('gkey',document.getElementById('ki').value.trim());localStorage.setItem('sos',document.getElementById('si').value.trim());cm('set');add('Saved!','ai')}
+function ta(o){var t=document.getElementById('ri').value||'Busy hoon, baad mein baat karta hoon.';if(B)B.setAutoReply(o,t);cm('auto');add('Auto-Reply '+(o?'ON':'OFF'),'ai')}
+function rm(){var m=JSON.parse(localStorage.getItem('m')||'[]');document.getElementById('ml').innerHTML=m.join('<br>')||'Empty'}
+function am(){var v=document.getElementById('mi').value;if(!v)return;var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(v);localStorage.setItem('m',JSON.stringify(m));document.getElementById('mi').value='';rm()}
+function rn(){var n=JSON.parse(localStorage.getItem('n')||'[]');document.getElementById('nl').innerHTML=n.join('<br>')||'Empty'}
+function an(){var v=document.getElementById('ni').value;if(!v)return;var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(v);localStorage.setItem('n',JSON.stringify(n));document.getElementById('ni').value='';rn()}
+function hc(inp){if(!inp.files||!inp.files[0])return;var r=new FileReader();r.onload=async e=>{add('📷 Scanning...','user');await ask('Is photo mein kya hai Hindi mein batao',e.target.result.split(',')[1])};r.readAsDataURL(inp.files[0])}
+function sv(){document.getElementById('st').textContent='Listening...';if(B)B.listenVoice()}
+function stx(){var i=document.getElementById('inp'),t=i.value.trim();if(!t)return;i.value='';rc(t)}
+async function rc(t){
+add(t,'user');var l=t.toLowerCase();
+if(l.includes('yaad rakh')){var m=JSON.parse(localStorage.getItem('m')||'[]');m.push(t);localStorage.setItem('m',JSON.stringify(m));add('याद रख लिया बॉस!','ai');if(B)B.speak('याद रख लिया बॉस');return}
+if(l.includes('note likho')){var n=JSON.parse(localStorage.getItem('n')||'[]');n.push(t);localStorage.setItem('n',JSON.stringify(n));add('नोट सेव हो गया!','ai');if(B)B.speak('नोट सेव हो गया');return}
+if(l.includes('auto scroll on')||l.includes('reels')){if(stmr)clearInterval(stmr);stmr=setInterval(()=>{if(B)B.control('scroll','down')},8000);add('Reels Scroll ON','ai');return}
+if(l.includes('auto scroll off')||l.includes('scroll roko')){clearInterval(stmr);add('Reels Scroll OFF','ai');return}
+if(B){
+if(l.includes('good morning')||l.includes('briefing')){var b='गुड मॉर्निंग बॉस! '+B.getSystemHealth()+' आखिरी मैसेज: '+B.getLastNotif();add(b,'ai');B.speak(b);return}
+if(l.includes('battery')||l.includes('health')){var h=B.getSystemHealth();add(h,'ai');B.speak(h);return}
+if(l.includes('clipboard')){var c=B.getClipboard();add(c,'ai');B.speak(c);return}
+if(l.includes('calendar')||l.includes('reminder')){add(B.addCalendarEvent(t),'ai');return}
+if(l.includes('rasta')||l.includes('map')){add(B.navigateTo(t.replace(/ka rasta|dikhao|map/gi,'').trim()),'ai');return}
+if(l.includes('google')||l.includes('search')){add(B.webSearch(t.replace(/google|par|search|karo/gi,'').trim()),'ai');return}
+if(l.includes('next song')||l.includes('pause')){add(B.control('media',l.includes('next')?'next':'pause'),'ai');return}
+if(l.includes('sos')||l.includes('emergency')){add(B.triggerSOS(localStorage.getItem('sos')||'112'),'ai');return}
+if(l.includes('last message')){var m2=B.getLastNotif();add(m2,'ai');B.speak(m2);return}
+if(l.includes('home')){add(B.control('home','on'),'ai');return}
+if(l.includes('back')){add(B.control('back','on'),'ai');return}
+if(l.includes('scroll')){add(B.control('scroll','down'),'ai');return}
+if(l.includes('screenshot')){add(B.control('screenshot','on'),'ai');return}
+if(l.includes('torch')){add(B.control('torch',l.includes('off')?'off':'on'),'ai');return}
+if(l.includes('volume')){add(B.control('volume',l.includes('kam')||l.includes('down')?'down':'up'),'ai');return}
+if(l.includes('click ')){add(B.control('click',t.replace(/click|par|karo/gi,'').trim()),'ai');return}
+if(l.includes('type ')){add(B.control('type',t.replace(/type|karo/gi,'').trim()),'ai');return}
+if(l.includes('youtube')){add(B.playYoutube(t.replace(/youtube|par|play|chalao/gi,'').trim()),'ai');return}
+if(l.includes('alarm')){var a=l.match(/(\d{1,2}):(\d{2})/);if(a){add(B.setAlarm(+a[1],+a[2]),'ai');return}}
+if(l.includes('timer')){var tm=l.match(/(\d+)/);if(tm){add(B.setTimer(l.includes('min')?+tm[1]*60:+tm[1]),'ai');return}}
+if(l.includes('sms')&&l.includes('ko')){var sp=t.split(/ko/i);add(B.sendSMS(sp[0].replace(/sms|send/gi,'').trim(),sp[1]||'Hi'),'ai');return}
+if(l.includes('whatsapp')&&l.includes('ko')){var wp=t.split(/ko/i);add(B.sendWhatsApp(wp[0].replace(/whatsapp|par|message|send/gi,'').trim(),wp[1]||'Hi'),'ai');return}
+if(l.includes('call')){add(B.callNum(t.replace(/call|lagao|karo|ko/gi,'').trim()),'ai');return}
+if(l.includes('open ')){add(B.openApp(l.replace('open ','').trim()),'ai');return}
+if(l.includes('screen')&&l.includes('padho')){await ask('Screen text: '+B.control('read','')+' ka saar Hindi mein batao',null);return}
+}
+await ask(t,null);
+}
+async function ask(p,img){
+var k=localStorage.getItem('gkey');if(!k){add('Settings mein API Key dalein','ai');return}
+var pts=[{text:'Tum Jeevan ho (20-in-1 Pro Hindi Assistant). Agar app kholna ho to ACTION:OPEN:name likho, warna chhota Hindi jawab do. User: '+p}];
+if(img)pts.push({inline_data:{mime_type:'image/jpeg',data:img}});
+try{
+var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:pts}]})});
+var j=await r.json(),ans=(j.candidates&&j.candidates[0])?j.candidates[0].content.parts[0].text:(j.error?j.error.message:JSON.stringify(j));
+if(B&&ans.startsWith('ACTION:OPEN:'))ans=B.openApp(ans.split(':')[2]);
+add(ans,'ai');if(B)B.speak(ans);
+}catch(e){add('Error: '+e.message,'ai')}
+document.getElementById('st').textContent='Say Hey Jeevan anytime';
+}
+</script>
+<!-- MAYA APPEARANCE & DASHBOARD ADDON -->
+<style>
+  #mayaDash { margin: 12px 14px; padding: 14px; border-radius: 22px; background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(99,102,241,0.12)); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); color: inherit; }
+  .m-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .m-greet { font-size: 13px; opacity: 0.8; }
+  .m-title { font-size: 22px; font-weight: 800; margin: 2px 0; }
+  .m-av-box { width: 78px; height: 96px; border-radius: 20px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+  .m-av-emoji { font-size: 44px; animation: mFloat 3s ease-in-out infinite; }
+  .m-av-tag { font-size: 9px; font-weight: 700; background: rgba(0,0,0,0.6); color: #fff; padding: 2px 7px; border-radius: 8px; margin-top: 2px; }
+  @keyframes mFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+  .m-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .m-card { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 16px; padding: 10px 8px; text-align: left; cursor: pointer; }
+  .m-clbl { font-size: 10px; opacity: 0.75; font-weight: 600; }
+  .m-cval { font-size: 17px; font-weight: 800; margin: 3px 0 1px; }
+  .m-csub { font-size: 10px; opacity: 0.8; }
+  #mayaSheet { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 99999; display: none; align-items: flex-end; }
+  #mayaSheet.open { display: flex; }
+  .m-drawer { width: 100%; max-height: 80vh; overflow-y: auto; background: #0f172a; color: #f8fafc; border-radius: 26px 26px 0 0; padding: 18px; border-top: 1px solid rgba(255,255,255,0.2); }
+  .m-opt { display: flex; align-items: center; justify-content: space-between; padding: 11px 13px; border-radius: 16px; background: rgba(255,255,255,0.07); margin-bottom: 9px; border: 1.5px solid transparent; cursor: pointer; }
+  .m-opt.sel { border-color: #38bdf8; background: rgba(56,189,248,0.16); }
+</style>
+
+<div id="mayaDash">
+  <div class="m-top">
+    <div>
+      <div class="m-greet" id="mGreet">Good evening</div>
+      <div class="m-title" id="mName">Maya • Dost</div>
+      <div style="font-size:11px;opacity:0.75;">Tap avatar to change Appearance</div>
+    </div>
+    <div class="m-av-box" onclick="openMayaSheet()">
+      <div class="m-av-emoji" id="mAvEmoji">💃</div>
+      <div class="m-av-tag">Appearance ▾</div>
+    </div>
+  </div>
+  <div class="m-cards">
+    <div class="m-card" onclick="if(window.runCmd) runCmd('aaj ka mausam kya hai')">
+      <div class="m-clbl">☀️ Mausam</div>
+      <div class="m-cval">22°C</div>
+      <div class="m-csub">Tap for live</div>
+    </div>
+    <div class="m-card">
+      <div class="m-clbl">📅 Aaj</div>
+      <div class="m-cval" id="mDay">--</div>
+      <div class="m-csub" id="mMon">---</div>
+    </div>
+    <div class="m-card" onclick="cycleMayaMood()">
+      <div class="m-clbl">💜 Mood</div>
+      <div class="m-cval" id="mMood">Pyaar...</div>
+      <div class="m-csub" id="mMoodSub">Sab badhiya</div>
+    </div>
+  </div>
+</div>
+
+<div id="mayaSheet" onclick="if(event.target===this) closeMayaSheet()">
+  <div class="m-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div style="font-size:19px;font-weight:800;">✨ Appearance</div>
+      <button onclick="closeMayaSheet()" style="background:rgba(255,255,255,0.15);color:#fff;border:none;border-radius:10px;padding:6px 12px;font-size:15px;">✕</button>
+    </div>
+    <div id="mayaAvList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const AVS = [
+    {id:"maya_red", name:"Maya Red", desc:"Classic Red Outfit • Active", emoji:"💃", bg:"#0b1120", badge:"FREE"},
+    {id:"jarvis", name:"Jarvis", desc:"Tactical AI Suit • Pro Mode", emoji:"🤖", bg:"#061826", badge:"PRO MAX"},
+    {id:"maya_green", name:"Maya Green", desc:"Emerald Casual Style", emoji:"🧝‍♀️", bg:"#071f17", badge:"PRO MAX"},
+    {id:"maya_saree", name:"Maya Saree", desc:"Traditional Indian Look", emoji:"🥻", bg:"#240b1c", badge:"PRO MAX"},
+    {id:"maya_violet", name:"Maya Violet", desc:"Neon Cyber Glow", emoji:"👩‍🎤", bg:"#180b2e", badge:"PRO MAX"},
+    {id:"venom", name:"Venom", desc:"Dark Symbiote Mode", emoji:"🕷️", bg:"#09090b", badge:"PRO MAX"}
+  ];
+  const MOODS = [{t:"Pyaar...",s:"Sab badhiya"},{t:"Khush 😊",s:"Full energy"},{t:"Focus 🎯",s:"Kaam chalu"},{t:"Chill 😎",s:"Relax mode"}];
+  let mi = 0;
+  window.openMayaSheet = () => document.getElementById("mayaSheet").classList.add("open");
+  window.closeMayaSheet = () => document.getElementById("mayaSheet").classList.remove("open");
+  window.cycleMayaMood = () => { mi=(mi+1)%MOODS.length; document.getElementById("mMood").innerText=MOODS[mi].t; document.getElementById("mMoodSub").innerText=MOODS[mi].s; };
+  window.pickMayaAv = (id) => {
+    const a = AVS.find(x=>x.id===id) || AVS[0];
+    localStorage.setItem("jeevan_maya_av", id);
+    document.getElementById("mAvEmoji").innerText = a.emoji;
+    document.getElementById("mName").innerText = a.name + " • Dost";
+    document.body.style.backgroundColor = a.bg;
+    document.getElementById("mayaAvList").innerHTML = AVS.map(x => `
+      <div class="m-opt ${x.id===id?"sel":""}" onclick="pickMayaAv('${x.id}')">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="font-size:28px;">${x.emoji}</div>
+          <div><div style="font-weight:700;font-size:15px;">${x.name}</div><div style="font-size:11px;opacity:0.7;">${x.desc}</div></div>
+        </div>
+        <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(56,189,248,0.25);color:#7dd3fc;">${x.badge}</span>
+      </div>`).join("");
+    closeMayaSheet();
+  };
+  const d = new Date(), h = d.getHours();
+  document.getElementById("mGreet").innerText = h<12?"Good morning":(h<17?"Good afternoon":"Good evening");
+  document.getElementById("mDay").innerText = d.getDate();
+  document.getElementById("mMon").innerText = d.toLocaleDateString("en-US",{weekday:"short",month:"short"});
+  pickMayaAv(localStorage.getItem("jeevan_maya_av") || "maya_red");
+})();
+</script>
+
+</body></html>
